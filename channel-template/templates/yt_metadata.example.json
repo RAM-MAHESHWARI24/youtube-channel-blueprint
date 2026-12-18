@@ -1,0 +1,18 @@
+{
+  "source_vod": "<VIDEO_ID>",
+  "edit_config": "projects/<Name>/edit.json",
+  "main_video": {
+    "file": "{media}/<Name>/out/<Name>_4K60.mp4",
+    "schedule": "2027-01-10 22:00",
+    "ab_titles": ["Title A (also the live title)", "Title B", "Title C"],
+    "ab_thumbs": ["Thumbnails/<Game>/<name>_a_standard.jpg", "Thumbnails/<Game>/<name>_b_creative.jpg", "Thumbnails/<Game>/<name>_c_creative.jpg"],
+    "description": "First line: the hook + who is in it.\n\nChapters:\n0:00 Cold open\n0:15 ...",
+    "tags": "Game Name, game name co-op, ...",
+    "playlist_ids": ["PL..."],
+    "game_title": "Game Name"
+  },
+  "shorts": [
+    {"file": "{media}/<Name>/out/Short1.mp4", "schedule": "2027-01-11 13:00", "title": "Hook line 😂 Game Name #shorts",
+     "description": "...", "tags": "Game Name, shorts", "playlist_ids": ["PL..."], "thumbnail": null}
+  ]
+}

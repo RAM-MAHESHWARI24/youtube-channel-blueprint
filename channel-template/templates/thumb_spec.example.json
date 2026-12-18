@@ -1,0 +1,9 @@
+[
+  {
+    "name": "GAME_vid_a_standard",
+    "game_dir": "GameName",
+    "frames": {"bg.png": "vod/<VID>/frames/bg_1435.png", "face.png": "Thumbnails/People/host_cam.png"},
+    "css": ".h1 { left: 40px; top: 40px; font-size: 120px; }",
+    "html": "<img class=\"bg\" src=\"{{S}}/bg.png\" style=\"inset:0;width:1280px;height:720px\"><div class=\"shade\" style=\"background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 60%)\"></div><div class=\"h h1\">THE HOOK<br>IN 3 WORDS</div><div class=\"face\" style=\"right:60px;top:60px;width:220px;height:220px\"><img src=\"{{S}}/face.png\"></div><img src=\"../assets/logo.png\" style=\"position:absolute;left:40px;bottom:40px;width:260px\">"
+  }
+]

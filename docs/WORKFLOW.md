@@ -1,0 +1,124 @@
+# The livestream → edit workflow
+
+**Analyse small, fetch 4K only for the final cut.** A stream is understood from frame sheets + captions; full
+quality is downloaded only for the minutes that make the edit.
+
+All commands run **from inside your channel repo**; scripts live in `../yt-toolkit/` (`$T` below).
+Every step has a column in `TRACKER.md` (`python $T/pipeline/pipeline_status.py --write`).
+
+**Before you start: check `TRACKER.md` "Already edited + published" and `NEXT_ACTIONS.md`.** Re-planning a
+stream that is already out is the most common wasted afternoon. Leftover pieces of a published stream become
+their own project.
+
+---
+
+## 1. Analysis kit (minutes, a few hundred MB)
+
+```bash
+python $T/pipeline/fetch_analysis.py VID          # vod/VID/: proxy_360p.mp4, audio.webm, yt_auto_<lang>.srt
+python $T/pipeline/vod_audio_peaks.py VID         # loudest seconds (screams, goals, KOs) + dead air -> read the output
+python $T/pipeline/vod_proxy_sheets.py VID        # 4-min contact sheets from the proxy (quick visual trace)
+python $T/pipeline/vod_overview.py VID            # 24-frame overview.jpg: which game/screen is on when
+```
+
+- **Captions:** YouTube's auto-captions beat CPU Whisper on loud game audio + shouting. A video with **no
+  language set** in Studio gets no auto-captions: set it (Studio → Details → Language), wait a few hours.
+- HTTP 429 / "confirm you're not a bot": stop, retry in 20–60 min. Don't work around it with cookies.
+
+## 2. Hi-res frame sheets, then delete the big file
+
+```bash
+python $T/pipeline/fetch_source.py VID --height 1080          # media/VID/src_1080p.mkv (~¼ of 4K)
+python $T/pipeline/make_sheets.py VID --src <media>/VID/src_1080p.mkv          # vod/VID/sheets_hr/: 1 frame / 5 s, 12 per sheet
+python $T/pipeline/make_sheets.py VID --src ... --every 30 --out sheets_overview  # coarse map, 30 s/tile (commit this)
+```
+
+Check `vod/VID/sheets_hr/index.md` says `Source: src_1080p…` (**not** the proxy), then **delete the 1080p file**.
+Keep the proxy and the full audio until the edit is published: step 5 needs both.
+Commit: `sheets_hr/index.md`, `sheets_overview/`, notes. The `sheets_hr/*.jpg` stay local (gitignored).
+
+## 3. Transcript
+
+```bash
+python $T/pipeline/srt_digest.py VID > vod/VID/digest.md     # one line per minute + falls/laughs/profanity flags
+```
+
+For dialogue-heavy edits, fix the lines by hand into `projects/<Name>/<name>_lines.txt`
+(`<stream time> <CODE>: <text>`, `[?]` for unclear words, speaker codes from `channel.json`), then
+`srt_tools.py from-lines … --review REVIEW.md` for the human to check. Whisper (`whisper_transcribe.py`, ideally
+large-v3 on a GPU) is the backup when captions are missing or poor. `speaker_id.py` can guess speakers from voice
+profiles: opt-in, see [PRIVACY.md](PRIVACY.md).
+
+## 4. STORY.md, then CUT_LIST.md → human approves
+
+1. **`projects/<Name>/STORY.md`** from `templates/STORY_TEMPLATE.md`: the beat-by-beat story from frames **and**
+   subtitles together. Game state per beat (score/clock, round, HP, deaths, boss bar) is read from the frames,
+   never guessed from audio. Setup → event → payoff. "Never use" ranges (privacy, boredom) at the top.
+2. **`CUT_LIST.md`**: rows of stream times, transitions, HUD, cold open, the Shorts. Picked from STORY.md,
+   never straight from the subtitle file. Shorts must pass the [Shorts gate](SHORTS_RULES.md).
+3. **`REVIEW_LINKS.md`**: the story in 3–4 paragraphs + a `youtu.be/VID?t=…` link per row, so the human
+   can check every row in seconds.
+
+**Stop here until the human approves.** Their notes go into the cut list as v2, v3.
+
+## 5. Fetch only the approved minutes in 4K
+
+```bash
+python $T/pipeline/fetch_source.py VID --sections 4:00-6:28,1:02:10-1:03:00
+```
+
+Writes video-only pieces + `sections.json`. Each piece's start is measured by matching a 3 s frame sequence
+against the proxy (to 1/60 s); use only `"synced": true` pieces. **Sound = the full-stream audio at the same
+stream times** (section downloads put audio and video out of sync, so audio is never taken from the pieces).
+
+## 6. Render
+
+One config per edit (`projects/<Name>/edit.json`, see `templates/edit.example.json`) drives one script:
+
+```bash
+python $T/pipeline/vod_edit.py frame projects/X/edit.json 1234   # full-res frame: measure cam box [w,h,x,y]
+python $T/pipeline/vod_edit.py hud     projects/X/edit.json       # scoreboard PNGs
+python $T/pipeline/vod_edit.py banners projects/X/edit.json       # Short hook banners
+python $T/pipeline/vod_edit.py map     projects/X/edit.json       # length, chapters, edit-time SRT
+python $T/pipeline/vod_edit.py main    projects/X/edit.json       # the long video, -14 LUFS
+python $T/pipeline/vod_edit.py shorts  projects/X/edit.json       # 1440x2560 Shorts
+python $T/pipeline/vod_edit.py qa      projects/X/edit.json       # frame sheets + loudness: LOOK at every one
+```
+
+Encoder from `channel.json` → `render.encoder` (qsv / nvenc / amf / videotoolbox / x264).
+Transitions, subtitles and pacing: [EDIT_STYLE.md](EDIT_STYLE.md). Human reviews the render.
+
+## 7. Publish
+
+Thumbnails: [THUMBNAILS.md](THUMBNAILS.md). Metadata: `projects/X/yt_metadata_<name>.json`
+(`templates/yt_metadata.example.json`). Then, in Studio by hand or with [Studio automation](STUDIO_AUTOMATION.md):
+upload + schedule → set the video language → upload the SRT → 3-way title+thumbnail A/B test → playlists →
+after the main is public, set each Short's Related video to it. Checklist: [PLAYBOOK.md §7](PLAYBOOK.md).
+
+Mark the project `"done": true` in `data/pipeline_projects.json` **the moment it's scheduled**.
+
+---
+
+## Other tools
+
+- **Raw cuts without re-encoding** (privacy cuts of a full stream): `cut_keep.py RAW OUT --keep 65-965,980-end`
+  → `OUT.map.json`; move subtitles with `srt_tools.py remap IN.srt OUT.srt --map OUT.map.json`, then `clean`.
+- **Transition samples** to choose a style: `transition_samples.py RENDER --a 60 --b 238`.
+- **Shorts HUD**: `shorts_hud.py` relocates the real HUD into a vertical Short, or rebuilds it.
+- **Cold opens** are worth special effort (first 10 s decide retention). Ideas that worked: a counter montage
+  ("ATTEMPT 1 → 83" over fast fails), a flip-book of the whole run, the final payoff first then "3 hours earlier".
+
+## Gotchas (learned the hard way)
+
+- **Never delete a 4K/1080p source before checking `sheets_hr/index.md` names it as the source**: sheets made from
+  the proxy by mistake are useless once the big file is gone.
+- **Never run an `fps` filter over a 4K AV1 file**: it decodes every frame (10+ min). Seek with `-ss` for single frames;
+  use the proxy for strips.
+- **Never cut into the desktop**: check the frame at each segment's end; the stream's desktop appears right after a game ends.
+- **Chapters must be ≥ 10 s** each, the first at 0:00, at least 3.
+- **HUD vs the in-game score:** if an event time is only known to ±3 s, use a static label, not a live score;
+  a HUD that changes late looks wrong.
+- Paths with `'` or `:` break ffmpeg filter strings: `vod_edit.py` runs ffmpeg from the subtitle folder with bare file names. Keep it that way.
+- Never name an ASS style `Default` (libass has its own, tiny).
+- Before a long job, check the same job isn't already running (two sheet jobs on one 4K file ran for 2 hours).
+- argparse: don't put `--` before a video ID unless the ID starts with `-`; then put all options before the `--`.

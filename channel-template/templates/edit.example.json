@@ -1,0 +1,83 @@
+{
+  "vid": "qOh6EcRTdvk",
+  "src": "{media}/qOh6EcRTdvk/src_4k60.mkv",
+  "work_dir": "{media}/qOh6EcRTdvk/work",
+  "out_dir": "{media}/qOh6EcRTdvk/out",
+  "cam": [880, 496, 1480, 0],
+  "hud": {
+    "y": 1990,
+    "states": [
+      {"key": "m1_0_0", "teams": "ARG  -  ENG", "score": [0, 0], "title": "MATCH 1 | KICKOFF", "tag": "ARGENTINA vs ENGLAND", "accent": [0, 200, 255]},
+      {"key": "m1_1_0", "teams": "ARG  -  ENG", "score": [1, 0], "title": "MATCH 1 | GOAL", "tag": "REBOUND FINISH! 1-0", "accent": [75, 235, 130]},
+      {"key": "m1_2_0", "teams": "ARG  -  ENG", "score": [2, 0], "title": "MATCH 1 | GOAL", "tag": "TWO QUICK GOALS! 2-0", "accent": [75, 235, 130]},
+      {"key": "m1_ft", "teams": "ARG  -  ENG", "score": [2, 0], "title": "MATCH 1 | FULL TIME", "tag": "EASY WIN... FOR NOW", "accent": [255, 212, 45]},
+      {"key": "m2_0_0", "teams": "ARG  -  ENG", "score": [0, 0], "title": "MATCH 2 | REMATCH", "tag": "ENGLAND WANT REVENGE", "accent": [0, 200, 255]},
+      {"key": "m2_0_1", "teams": "ARG  -  ENG", "score": [0, 1], "title": "MATCH 2 | GOAL", "tag": "ENGLAND LEAD 0-1!", "accent": [245, 75, 75]},
+      {"key": "m2_1_1", "teams": "ARG  -  ENG", "score": [1, 1], "title": "MATCH 2 | MESSI", "tag": "MESSI SOLO RUN! 1-1", "accent": [255, 165, 45]},
+      {"key": "m2_ft90", "teams": "ARG  -  ENG", "score": [1, 1], "title": "MATCH 2 | 90'", "tag": "EXTRA TIME!", "accent": [255, 165, 45]},
+      {"key": "m2_2_1", "teams": "ARG  -  ENG", "score": [2, 1], "title": "EXTRA TIME | 113'", "tag": "ARGENTINA LEAD 2-1!", "accent": [75, 235, 130]},
+      {"key": "m2_2_2", "teams": "ARG  -  ENG", "score": [2, 2], "title": "EXTRA TIME | 120'", "tag": "FODEN AT 120'!! 2-2", "accent": [245, 75, 75]},
+      {"key": "pens", "teams": "ARG  -  ENG", "score": [2, 2], "title": "PENALTY SHOOTOUT", "tag": "WHO HOLDS THEIR NERVE?", "accent": [255, 212, 45]},
+      {"key": "pens_won", "teams": "PENALTIES", "score": [4, 3], "title": "LAST PENALTY SAVED!", "tag": "ARGENTINA WIN 4-3 ON PENS", "accent": [75, 235, 130]}
+    ]
+  },
+  "main": {
+    "out": "FIFA23_ARG_ENG_120_Shootout_4K60_Edited.mp4",
+    "caption_margin_v": 420,
+    "srt_source": "vod/qOh6EcRTdvk/audio.srt",
+    "segments": [
+      {"name": "cold_open_foden", "a": 2390.0, "b": 2404.0, "hud": [[0, 6.0, "m2_2_1"], [6.0, 14.0, "m2_2_2"]], "chapter": "Cold open: 120th minute"},
+      {"name": "bridge_cancel", "a": 1136.0, "b": 1150.0, "chapter": "Tekken done, FIFA time"},
+      {"name": "m1_goal1", "a": 1290.0, "b": 1322.0, "hud": [[0, 10.5, "m1_0_0"], [10.5, 32.0, "m1_1_0"]], "chapter": "Match 1: Argentina vs England"},
+      {"name": "m1_goal2", "a": 1330.0, "b": 1366.0, "hud": [[0, 8.5, "m1_1_0"], [8.5, 36.0, "m1_2_0"]]},
+      {"name": "m1_bicycle", "a": 1418.0, "b": 1434.0, "hud": [[0, 16.0, "m1_2_0"]]},
+      {"name": "m1_save", "a": 1453.0, "b": 1464.0, "hud": [[0, 11.0, "m1_2_0"]]},
+      {"name": "m1_ft", "a": 1670.0, "b": 1690.0, "hud": [[0, 20.0, "m1_ft"]]},
+      {"name": "m2_eng_goal", "a": 1798.0, "b": 1832.0, "hud": [[0, 14.5, "m2_0_0"], [14.5, 34.0, "m2_0_1"]], "chapter": "Match 2: England strike first"},
+      {"name": "m2_big_save", "a": 1842.0, "b": 1851.0, "hud": [[0, 9.0, "m2_0_1"]]},
+      {"name": "m2_messi", "a": 1900.0, "b": 1940.0, "hud": [[0, 14.0, "m2_0_1"], [14.0, 40.0, "m2_1_1"]], "chapter": "Messi solo goal 1-1"},
+      {"name": "m2_keeper_denies", "a": 1996.0, "b": 2006.0, "hud": [[0, 10.0, "m2_1_1"]]},
+      {"name": "m2_late_save", "a": 2148.0, "b": 2156.0, "hud": [[0, 8.0, "m2_1_1"]]},
+      {"name": "m2_90", "a": 2184.0, "b": 2193.0, "hud": [[0, 9.0, "m2_ft90"]], "chapter": "Extra time"},
+      {"name": "et_1v1_save", "a": 2264.0, "b": 2276.0, "hud": [[0, 12.0, "m2_ft90"]]},
+      {"name": "et_2_1", "a": 2330.0, "b": 2372.0, "hud": [[0, 12.0, "m2_ft90"], [12.0, 42.0, "m2_2_1"]], "chapter": "113': Argentina lead 2-1"},
+      {"name": "et_foden_120", "a": 2378.0, "b": 2430.0, "hud": [[0, 18.0, "m2_2_1"], [18.0, 52.0, "m2_2_2"]], "chapter": "120': Foden equalizer"},
+      {"name": "penalties", "a": 2444.0, "b": 2575.0, "hud": [[0, 122.5, "pens"], [122.5, 131.0, "pens_won"]], "chapter": "Penalty shootout"},
+      {"name": "outro_couch", "a": 2575.0, "b": 2589.0, "outro": true, "chapter": "Outro"}
+    ],
+    "cues": [
+      [2391.0, 2395.5, "120th minute. 2-1 up. What could go wrong?"],
+      [1136.5, 1141.5, "Kya hua, message delete kar rahe ho?"],
+      [1142.0, 1148.5, "Arey koi nahi dekhega — cancel, cancel!"],
+      [1300.5, 1305.0, "[1-0 ARGENTINA!] Rebound finish"],
+      [1338.5, 1343.0, "[2-0!] Two quick goals"],
+      [1423.0, 1428.0, "Bicycle kick attempt... way off target"],
+      [1671.0, 1676.0, "[FULL TIME] Match 1: Argentina 2-0"],
+      [1676.5, 1681.5, "Rematch. This one gets crazy."],
+      [1812.5, 1817.0, "[0-1 ENGLAND!] They strike first"],
+      [1914.0, 1919.0, "[1-1 MESSI!] Solo run from halfway"],
+      [2186.0, 2191.5, "[90'] 1-1. Extra time!"],
+      [2342.0, 2347.0, "[2-1 ARGENTINA!] 113th minute"],
+      [2396.0, 2401.0, "[2-2 FODEN!!] 120th minute equalizer"],
+      [2445.0, 2450.0, "Penalties. Hold your nerve."],
+      [2566.5, 2572.0, "[SAVED!!] Argentina win 4-3 on penalties"]
+    ]
+  },
+  "shorts": [
+    {"key": "s1_pens", "out": "Short1_LastPenaltySaved.mp4", "a": 2510.0, "b": 2569.5,
+     "banner": {"game": "fifa", "line1": "LAST PENALTY... SAVED?!", "line2": "ARG vs ENG  |  SHOOTOUT AFTER 120'", "c1": [255, 212, 45], "c2": [75, 235, 130]},
+     "game": {"x": 922, "y": 496, "w": 1996, "h": 1664},
+     "hud": {"w": 680, "h": 110, "x": 14, "y": 22, "phases": [[0, 56.5, "pens"], [56.5, 59.5, "pens_won"]]},
+     "cues": [[2511.0, 2516.0, "2-2 after 120 minutes..."], [2541.0, 2546.0, "Every kick matters now"], [2556.5, 2561.5, "England's last kick..."], [2566.5, 2569.4, "SAVED!! 4-3!!"]]},
+    {"key": "s2_120", "out": "Short2_ScoredAt120.mp4", "a": 2340.0, "b": 2399.5,
+     "banner": {"game": "fifa", "line1": "2-1 UP IN THE 113th MINUTE...", "line2": "THEN THE 120th MINUTE HAPPENED", "c1": [255, 212, 45], "c2": [245, 75, 75]},
+     "game": {"wide": true, "y": 496},
+     "hud": {"w": 680, "h": 110, "x": 14, "y": 22, "phases": [[0, 2.0, "m2_ft90"], [2.0, 56.0, "m2_2_1"], [56.0, 59.5, "m2_2_2"]]},
+     "cues": [[2342.0, 2347.0, "113th minute: 2-1 ARGENTINA!"], [2375.0, 2380.0, "Just 7 minutes to hold on..."], [2392.0, 2395.5, "Foden..."], [2396.0, 2399.4, "NO WAY. 2-2 AT 120'!"]]},
+    {"key": "s3_messi", "out": "Short3_MessiSoloRun.mp4", "a": 1903.0, "b": 1940.0,
+     "banner": {"game": "fifa", "line1": "MESSI FROM HALFWAY!!", "line2": "0-1 DOWN  |  ARG vs ENG", "c1": [255, 212, 45], "c2": [0, 200, 255]},
+     "game": {"wide": true, "y": 496},
+     "hud": {"w": 680, "h": 110, "x": 14, "y": 22, "phases": [[0, 11.0, "m2_0_1"], [11.0, 37.0, "m2_1_1"]]},
+     "cues": [[1904.0, 1909.0, "0-1 down. Give it to Messi."], [1914.0, 1919.0, "1-1!! MESSI!"], [1925.0, 1931.0, "Look how far he runs with the ball"]]}
+  ]
+}

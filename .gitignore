@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+# a channel repo someone made inside this folder by mistake
+*-channel/

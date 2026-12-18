@@ -1,0 +1,25 @@
+# Media never goes in git (it lives in channel.json paths.media, outside this repo)
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.wav
+*.opus
+*.m4a
+*.part
+vod/*/sheets/
+vod/*/sheets_hr/*.jpg
+vod/*/scan_*/
+vod/*/out/
+vod/*/work/
+Thumbnails/rendered_png/
+# Biometric / private data: keep local only
+data/voices/
+data/analytics/
+data/playlist_ops/.helper.json
+# secrets
+*client_secret*.json
+*token*.json
+profiles.json
+.env
+__pycache__/

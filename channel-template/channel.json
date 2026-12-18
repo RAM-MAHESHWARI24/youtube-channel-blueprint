@@ -1,0 +1,19 @@
+{
+  "handle": "@your-handle",
+  "channel_id": "UCxxxxxxxxxxxxxxxxxxxxxx",
+  "timezone": "+00:00",
+  "people": [
+    {"code": "H", "name": "Host", "color": "#8CFF8C", "ok_to_name": true}
+  ],
+  "captions": {"language": "en"},
+  "render": {"encoder": "x264"},
+  "paths": {
+    "media": "~/Videos/yt-media",
+    "toolkit": "../yt-toolkit",
+    "tracker": "TRACKER.md",
+    "thumbnails": "Thumbnails"
+  },
+  "logos": {},
+  "description": {"setup_line": ""},
+  "blocked_videos": []
+}

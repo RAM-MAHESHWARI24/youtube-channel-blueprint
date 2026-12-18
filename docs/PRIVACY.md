@@ -1,0 +1,30 @@
+# Privacy: what streams leak, and what never leaves your machine
+
+## Your channel repo is PRIVATE
+It holds friends' names and faces, unreleased plans, stream screenshots and possibly voice profiles.
+Create it with `gh repo create <name> --private`. Never flip it public; share lessons through `experiences/` instead.
+
+## Privacy sweep: before any cut goes out
+Sweep every 30 s of the kept ranges on the sheets, then zoom in on anything suspicious. Found in real streams:
+- Google / platform **sign-in pages** (name + email visible)
+- **Stream key** or the YouTube Studio live dashboard
+- Room passwords / invite links in a URL bar (e.g. vdo.ninja director pages)
+- Phone / WhatsApp / Telegram / Discord **notifications**
+- The **desktop** at the start and end (file names, other windows), the email inbox
+- A friend saying something about a third person that they wouldn't want public
+
+Put each in the STORY.md "Never use" table with the reason. The cut list must not touch them.
+
+## People
+- Ask everyone before naming them in titles, showing their face in thumbnails, or adding them to `People/`.
+  Record the answer in `channel.json` (`ok_to_name`) or RULES.md. Respect "leave me out" in old videos too.
+- **Voice profiles** (`speaker_id.py`, `data/voices/*.npy`) are biometric data. Opt-in only, gitignored, never
+  shared, deleted on request. You can do everything without them.
+
+## Secrets
+OAuth client JSON, tokens (`~/.yt-toolkit/`), browser cookies, the Studio helper token: never printed, never
+committed, never pasted into chat. The toolkit and template `.gitignore` files exclude them; don't override.
+
+## Shared repos
+Nothing from your channel goes into `youtube-channel-blueprint` or `yt-toolkit` unless you choose to contribute it,
+and then only what everyone involved agreed to.
