@@ -11,6 +11,8 @@
 sheets (1 frame / 5 s) plus YouTube's Hindi auto-captions it writes a beat-by-beat STORY.md that is accurate enough
 to cut from. The owner reviews the story and cut list on review links (`youtu.be/ID?t=…`), approves, and only those
 minutes are fetched in 4K. A 6.5 h three-part co-op run becomes a 30–45 min edit plus 2–3 Shorts.
+Since Dec 2026 the owner also watches the planned cut as a `review.html` rough cut (360p proxies + the stream audio
+in sync, cards as text) and gives notes on that, before any 4K is fetched or rendered.
 
 ## Rules we added
 - Friends' names always stay: in the title, or at least the first line of the description + tags.
@@ -32,6 +34,7 @@ minutes are fetched in 4K. A 6.5 h three-part co-op run becomes a 30–45 min ed
 | CPU Whisper turned shouting over game audio into word salad | YouTube auto-captions first; Whisper large-v3 on a GPU only when needed |
 | Two identical 4K sheet jobs ran in parallel for 2 hours | Check running ffmpeg processes before starting a long job |
 | Hand-clicked around Studio for every task, differently each time | One script command per Studio task; fix the script when Studio changes |
+| Rendered the full edit, the owner asked for changes (too many knock-downs, a card renamed), rendered again: hours per round | Show a playable `review.html` rough cut from the proxies first (`review_page.py`); notes become `edit.json` changes that take seconds; render once, after approval |
 | Downloaded full 4K of 6.5 h of streams (~70 GB) before knowing what to keep | Analyse on 1080p sheets + captions; fetch only the approved minutes in 4K (~9 GB) |
 
 ## Numbers (first week of edits, Dec 2026: tiny samples)

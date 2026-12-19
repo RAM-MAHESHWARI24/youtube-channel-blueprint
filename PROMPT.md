@@ -47,7 +47,8 @@ but change nothing yet.
 
 **6. Pick the first stream to edit** with me, then follow `docs/WORKFLOW.md` from step 1. Track every step in
 `TRACKER.md` (`python ../yt-toolkit/pipeline/pipeline_status.py --write`). Stop for my approval after the
-STORY.md + CUT_LIST.md and after the render's QA sheets.
+STORY.md + CUT_LIST.md (show me the `review.html` rough cut from `review_page.py` so I can watch it first) and
+after the render's QA sheets.
 
 Optional, only if I ask: the YouTube Data API (owner accounts; `yt-toolkit/AGENT_GUIDE.md`) or Studio automation
 through my signed-in Chrome (`docs/STUDIO_AUTOMATION.md`: read the warnings to me first).

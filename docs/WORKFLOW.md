@@ -34,7 +34,7 @@ python $T/pipeline/make_sheets.py VID --src ... --every 30 --out sheets_overview
 ```
 
 Check `vod/VID/sheets_hr/index.md` says `Source: src_1080p…` (**not** the proxy), then **delete the 1080p file**.
-Keep the proxy and the full audio until the edit is published: step 5 needs both.
+Keep the proxy and the full audio until the edit is published: the step 4 preview and step 5 need both.
 Commit: `sheets_hr/index.md`, `sheets_overview/`, notes. The `sheets_hr/*.jpg` stay local (gitignored).
 
 ## 3. Transcript
@@ -58,8 +58,23 @@ profiles: opt-in, see [PRIVACY.md](PRIVACY.md).
    never straight from the subtitle file. Shorts must pass the [Shorts gate](SHORTS_RULES.md).
 3. **`REVIEW_LINKS.md`**: the story in 3–4 paragraphs + a `youtu.be/VID?t=…` link per row, so the human
    can check every row in seconds.
+4. **`edit.json` + a playable rough cut.** Write the cut list into `projects/<Name>/edit.json` (stream times,
+   cards, cues, HUD; see step 6) and make the preview page:
 
-**Stop here until the human approves.** Their notes go into the cut list as v2, v3.
+   ```bash
+   python $T/pipeline/review_page.py projects/<Name>/edit.json    # -> projects/<Name>/review.html
+   ```
+
+   The human opens `review.html` in Chrome/Edge and presses **▶ Play all**: the whole edit in its real order and
+   length, played from the 360p proxies with the full-stream audio in sync. Title cards, HUD states and captions
+   show as plain text at their times, `"speed"` pieces play fast and silent, and every row (and every Short) has
+   its own **▶ this clip** button. Nothing is downloaded or rendered, so a note like "trim 5 s here" or "swap
+   rows 4 and 5" is an `edit.json` change and a re-run that takes seconds. Without the page, the same note costs a
+   4K download and a full render.
+   Link the page at the top of `CUT_LIST.md`.
+
+**Stop here until the human approves.** Their notes go into the cut list and `edit.json` as v2, v3; re-make
+`review.html` after each change. Only the approved version moves on to step 5.
 
 ## 5. Fetch only the approved minutes in 4K
 
@@ -73,7 +88,8 @@ stream times** (section downloads put audio and video out of sync, so audio is n
 
 ## 6. Render
 
-One config per edit (`projects/<Name>/edit.json`, see `templates/edit.example.json`) drives one script:
+One config per edit (`projects/<Name>/edit.json`, see `templates/edit.example.json`, the same file the
+`review.html` preview in step 4 was made from) drives one script:
 
 ```bash
 python $T/pipeline/vod_edit.py frame projects/X/edit.json 1234   # full-res frame: measure cam box [w,h,x,y]

@@ -43,7 +43,7 @@ image) and **the stream's auto-captions** side by side, and that's enough to wri
 | 1 | Download the *analysis kit*: 360p proxy, full audio, YouTube auto-captions | `fetch_analysis.py` |
 | 2 | Download 1080p once, make hi-res frame sheets, **delete the 1080p** | `fetch_source.py --height 1080` → `make_sheets.py` |
 | 3 | Read sheets + captions → **`STORY.md`**: every beat with game state, what's said, setup → event → payoff | agent + you |
-| 4 | **`CUT_LIST.md`**: which minutes, which transitions, which Shorts (each must pass the [Shorts gate](docs/SHORTS_RULES.md)) | agent → **you approve** |
+| 4 | **`CUT_LIST.md`**: which minutes, which transitions, which Shorts (each must pass the [Shorts gate](docs/SHORTS_RULES.md)), plus a playable **`review.html`** rough cut (proxy + synced audio) so you approve the edit before anything renders | agent → **you approve** (`review_page.py`) |
 | 5 | Download **only the approved minutes** in 4K (video-only, frame-matched to the proxy) | `fetch_source.py --sections` |
 | 6 | Render: cuts, transitions, HUD, burned speaker-coloured subtitles, -14 LUFS; QA sheets | `vod_edit.py` |
 | 7 | Upload, subtitles, 3-way title + thumbnail A/B test, playlists, schedule | `studio_ops.py` or YouTube Studio |
