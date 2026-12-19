@@ -25,7 +25,8 @@ stream analyses, thumbnails, logs. Keep it private.
 ## Scripts
 All scripts are in `../yt-toolkit/` (run them from this folder; they find `channel.json` themselves):
 `pipeline/` (fetch, sheets, captions, edit, QA), `thumbnails/`, `channel/` (map, catalog), `studio/` (optional,
-unofficial Studio automation), and the official-API `yt_*.py` scripts. Use them; don't write one-off copies.
+unofficial Studio automation), and the official-API `yt_*.py` scripts. `../yt-toolkit/SCRIPTS.md` says what each one
+does, its options and its traps: read it before picking a script. Use them; don't write one-off copies.
 If one is wrong for this channel, fix it in a way that would work for any channel and tell the human: it
 can go back to the toolkit as a pull request.
 

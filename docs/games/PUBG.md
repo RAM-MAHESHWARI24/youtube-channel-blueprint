@@ -14,6 +14,9 @@ zombie-mode edit built from three streams).
 Hours of looting and running look the same on contact sheets. What found real fights: **gunfire bursts in the
 audio** + kill words in the captions ("maar", "headshot", "knock"), then a frame strip around each hit to confirm
 (muzzle flash, ammo count dropping 30→28, a zombie dropping). Peaks alone also find shouting over nothing.
+The toolkit does both halves: `python $T/pipeline/find_action.py VID --ranges <a-b> --proxy vod/VID/proxy_360p.mp4
+--sheet vod/VID/action` ranks windows by gunfire bursts and draws a frame strip per window; `--at 840,1090` draws
+strips at caption leads instead.
 
 ## What to cut
 - Lobby, plane, long rotations, looting (montage at 8× at most), death spectating that isn't funny, reconnects.
@@ -27,7 +30,8 @@ audio** + kill words in the captions ("maar", "headshot", "knock"), then a frame
 - Zombie / arcade modes: **tell viewers what they're watching.** Feedback on our first cut: the cards didn't say what the
   mode was. Cards that worked: official logo + "PUBG ZOMBIE MODE · SURVIVORS LEFT BEHIND" + difficulty (★ ROOKIE / ★★
   VETERAN / ★★★ NIGHTMARE) + "Level 1 of 3" + stage + goal ("4 gas cans → 4 generators → escape"), over a blurred
-  gameplay frame.
+  gameplay frame. In `edit.json` that is a `card` with `eyebrow`, `title`, `sub`, `lines`, `logo` and a `bg_clip`
+  (the footage keeps moving behind the card), and a `tag` for the objective count ("GAS CANS 2/4").
 - **Order by difficulty, not by date.** Rookie → Veteran → Nightmare, stream order inside a tier, no dates on cards.
   Show the win after the failures so there's a reason to watch to the end.
 - **Read the difficulty from the stage-select screen**, not from memory or the stream title. We had a run labelled

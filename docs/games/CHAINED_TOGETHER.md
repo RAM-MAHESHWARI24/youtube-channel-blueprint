@@ -13,6 +13,8 @@ From @dayindelhi's edits: online 2-player co-op, round cams top-left and top-rig
 - Every fall is: fall → (often) the pause menu ("Nearest safe location / Load checkpoint") → **~1.7 s of black** → respawn.
 - Detect blacks **on the centre of the frame only** (the cams in the corners never go black):
   `crop=iw*0.5:ih*0.45:iw*0.25:ih*0.3,blackdetect=d=0.8:pix_th=0.10:pic_th=0.97` on the proxy. Blacks of 1.2–2.6 s are falls.
+  The toolkit does this: `python $T/pipeline/find_blacks.py VID` → `vod/VID/blacks_center.txt`, and
+  `cold_open.py <config> falls` counts them per part after removing never-use ranges and drops.
   This matched a hand-checked count exactly (82 fails on the final climb).
 - Remove never-use ranges and network drops before counting; spot-check one stream against sheets.
 
@@ -36,7 +38,9 @@ From @dayindelhi's edits: online 2-player co-op, round cams top-left and top-rig
 - Acts = zones, each with a dip-to-black + zone title card (HELL · THE VAULT · … · THE SUMMIT).
 - Hard cuts inside a zone, crossfades for skips, the final attempt **uncut**, the summit held, then fade out.
 - **Cold open:** narrator taunt → fails back to back with the counter → freeze mid-air before the last jump →
-  logo → Act 1. Draft it from the 360p proxies first, so the human picks a style before any 4K is fetched.
+  logo → Act 1. Draft it from the 360p proxies first, so the human picks a style before any 4K is fetched:
+  `python $T/pipeline/cold_open.py projects/<Name>/cold_open.json all` (flip-book, counter and combined drafts; the
+  config shape is in `templates/cold_open.example.json`).
 
 ## Shorts
 - "82 fails. Attempt 83.": a montage of fails with the counter always on, ending on the summit text. It passes the gate

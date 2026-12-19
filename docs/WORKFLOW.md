@@ -5,6 +5,7 @@ quality is downloaded only for the minutes that make the edit.
 
 All commands run **from inside your channel repo**; scripts live in `../yt-toolkit/` (`$T` below).
 Every step has a column in `TRACKER.md` (`python $T/pipeline/pipeline_status.py --write`).
+What every script does, with all its options and traps: the toolkit's [SCRIPTS.md](https://github.com/RAM-MAHESHWARI24/yt-toolkit/blob/main/SCRIPTS.md).
 
 **Read the [game guide](games/README.md) for your game** (where the HUD is, what to cut, what the Shorts crop
 loses) and record the next stream with [STREAM_SETUP.md](STREAM_SETUP.md) in mind.
@@ -22,7 +23,12 @@ python $T/pipeline/fetch_analysis.py VID          # vod/VID/: proxy_360p.mp4, au
 python $T/pipeline/vod_audio_peaks.py VID         # loudest seconds (screams, goals, KOs) + dead air -> read the output
 python $T/pipeline/vod_proxy_sheets.py VID        # 4-min contact sheets from the proxy (quick visual trace)
 python $T/pipeline/vod_overview.py VID            # 24-frame overview.jpg: which game/screen is on when
+python $T/pipeline/find_blacks.py VID             # vod/VID/blacks_center.txt: falls / deaths / respawns (centre of frame only)
 ```
+
+`find_blacks.py` is for games where a fail ends in a black screen (climbing games, platformers, horror deaths). The
+digest in step 3 then shows `[N falls]` per minute, and cold-open counters are built from it. Check a sample
+against frames first: network drops are blacks too.
 
 - **Captions:** YouTube's auto-captions beat CPU Whisper on loud game audio + shouting. A video with **no
   language set** in Studio gets no auto-captions: set it (Studio → Details → Language), wait a few hours.
@@ -34,6 +40,16 @@ python $T/pipeline/vod_overview.py VID            # 24-frame overview.jpg: which
 python $T/pipeline/fetch_source.py VID --height 1080          # media/VID/src_1080p.mkv (~¼ of 4K)
 python $T/pipeline/make_sheets.py VID --src <media>/VID/src_1080p.mkv          # vod/VID/sheets_hr/: 1 frame / 5 s, 12 per sheet
 python $T/pipeline/make_sheets.py VID --src ... --every 30 --out sheets_overview  # coarse map, 30 s/tile (commit this)
+```
+
+For a stream of several hours, `make_storyboard.py VID` packs the `sheets_overview` tiles into a few small images
+(about one hour per image), to split it into chapters before reading closely.
+
+Spot checks without downloading anything (a score, a face for a thumbnail, "what's on at 1:02:10?"):
+
+```bash
+python $T/pipeline/grab_frames.py VID 90 754 1:02:10          # vod/VID/frames/ + a labelled sheet; --height 1080 for small text
+python $T/pipeline/grab_frames.py VID --every 120 --from 0:30 --to 30:00
 ```
 
 Check `vod/VID/sheets_hr/index.md` says `Source: src_1080p…` (**not** the proxy), then **delete the 1080p file**.
@@ -52,6 +68,14 @@ For dialogue-heavy edits, fix the lines by hand into `projects/<Name>/<name>_lin
 large-v3 on a GPU) is the backup when captions are missing or poor. `speaker_id.py` can guess speakers from voice
 profiles: opt-in, see [PRIVACY.md](PRIVACY.md).
 
+Shooters (PUBG, BGMI): hours of looting look the same on sheets. Rank the fights by gunfire in the audio, then
+confirm each one on frames (muzzle flash, ammo dropping, kill feed):
+
+```bash
+python $T/pipeline/find_action.py VID --ranges 630-3830 --proxy vod/VID/proxy_360p.mp4 --sheet vod/VID/action
+python $T/pipeline/find_action.py VID --at 840,1090 --proxy vod/VID/proxy_360p.mp4 --sheet vod/VID/kills   # strips at caption leads ("headshot")
+```
+
 ## 4. STORY.md, then CUT_LIST.md → human approves
 
 1. **`projects/<Name>/STORY.md`** from `templates/STORY_TEMPLATE.md`: the beat-by-beat story from frames **and**
@@ -69,12 +93,24 @@ profiles: opt-in, see [PRIVACY.md](PRIVACY.md).
    ```
 
    The human opens `review.html` in Chrome/Edge and presses **▶ Play all**: the whole edit in its real order and
-   length, played from the 360p proxies with the full-stream audio in sync. Title cards, HUD states and captions
-   show as plain text at their times, `"speed"` pieces play fast and silent, and every row (and every Short) has
-   its own **▶ this clip** button. Nothing is downloaded or rendered, so a note like "trim 5 s here" or "swap
+   length, played from the 360p proxies with the full-stream audio in sync. Title cards are drawn exactly as the
+   render draws them (over the moving footage when they have a `bg_clip`), progress tags and captions appear at
+   their times, HUD states show as a text bar, `"speed"` pieces play fast and silent, rows without captions are
+   flagged **NO SUBS**, and every row (and every Short) has its own **▶ this clip** button. Nothing is downloaded or rendered, so a note like "trim 5 s here" or "swap
    rows 4 and 5" is an `edit.json` change and a re-run that takes seconds. Without the page, the same note costs a
    4K download and a full render.
    Link the page at the top of `CUT_LIST.md`.
+5. **Cold open drafts** (when the edit has one): for runs with a count (falls, deaths, attempts), write
+   `projects/<Name>/cold_open.json` (see `templates/cold_open.example.json`) and make drafts from the proxies:
+
+   ```bash
+   python $T/pipeline/cold_open.py projects/<Name>/cold_open.json falls      # count falls per part: must match your hand count
+   python $T/pipeline/cold_open.py projects/<Name>/cold_open.json all        # draft_flipbook / draft_counter / draft_combined .mp4
+   ```
+
+   The human picks a style from the 720p drafts (`qa_<name>.jpg` shows every 6th frame). `SOURCES_<name>.md`
+   lists the stream windows the draft used: add them to the step 5 `--sections` list. Music in drafts is
+   synthesized; the final uses a royalty-free track.
 
 **Stop here until the human approves.** Their notes go into the cut list and `edit.json` as v2, v3; re-make
 `review.html` after each change. Only the approved version moves on to step 5.
@@ -96,6 +132,7 @@ One config per edit (`projects/<Name>/edit.json`, see `templates/edit.example.js
 
 ```bash
 python $T/pipeline/vod_edit.py frame projects/X/edit.json 1234   # full-res frame: measure cam box [w,h,x,y]
+python $T/pipeline/vod_edit.py cuts    projects/X/edit.json       # first/last frame of every segment: check each in/out on the 4K
 python $T/pipeline/vod_edit.py hud     projects/X/edit.json       # scoreboard PNGs
 python $T/pipeline/vod_edit.py banners projects/X/edit.json       # Short hook banners
 python $T/pipeline/vod_edit.py map     projects/X/edit.json       # length, chapters, edit-time SRT
@@ -105,6 +142,19 @@ python $T/pipeline/vod_edit.py qa      projects/X/edit.json       # frame sheets
 ```
 
 Encoder from `channel.json` → `render.encoder` (qsv / nvenc / amf / videotoolbox / x264).
+
+What a segment can do besides play footage (all keys in [SCRIPTS.md](https://github.com/RAM-MAHESHWARI24/yt-toolkit/blob/main/SCRIPTS.md#vod_editpy-the-config-driven-render)):
+
+| Key | Use it for |
+|---|---|
+| `"card": {"eyebrow", "title", "sub", "lines", "bg" / "bg_clip", "logo", "font"}` | Act / mode / level title cards. `bg_clip` keeps the footage moving behind the card |
+| `"tag": {"items": [["GAS CANS", 2, 4]], "at", "dur"}` | Objective progress at the top centre, shown where the count changes |
+| `"speed": 8` | A fast-forward skip (silent) over looting or walking |
+| `"freeze_at": T` | Hold a frame while the last line plays (hides a menu or cinematic) |
+| `"fade_in"` / `"fade_out"` | Fade to/from black at zone changes |
+| `"chapter": "..."` | A YouTube chapter starts here (`map` writes the list) |
+| `"outro": true` / `"cam_only": true` | Zoomed cam: the goodbye, or over desktop/black screens |
+| `"src": "p2"` | Multi-stream edits: pick the source; with 4K `sections`, `a`/`b` stay in stream time |
 Transitions, subtitles and pacing: [EDIT_STYLE.md](EDIT_STYLE.md). Human reviews the render.
 
 ## 7. Publish

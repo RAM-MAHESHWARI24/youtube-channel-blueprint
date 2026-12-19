@@ -1,0 +1,75 @@
+{
+  "parts": {
+    "P1": "<VID of part 1>",
+    "P2": "<VID of part 2>"
+  },
+  "never": {
+    "P1": [
+      "0:00-1:44"
+    ],
+    "P2": []
+  },
+  "drops": {
+    "P2": []
+  },
+  "falls": {
+    "min": 1.2,
+    "max": 2.6
+  },
+  "menu_ref": [
+    "P1",
+    "10:28.5"
+  ],
+  "counter": {
+    "label": "ATTEMPT",
+    "part": "P2",
+    "from": "1:14:50",
+    "to": "1:48:42",
+    "expect": 82,
+    "picks": 12
+  },
+  "finale": {
+    "part": "P2",
+    "a": "1:49:12.6",
+    "b": "1:49:15.15",
+    "value": 83,
+    "title": "ATTEMPT 83",
+    "sub": "AFTER 82 FAILS"
+  },
+  "narrator": {
+    "part": "P2",
+    "at": "1:15:00",
+    "lines": [
+      "The real challenge starts now."
+    ]
+  },
+  "flip": [
+    "P1 0:31",
+    "P1 2:10",
+    "P2 13:30"
+  ],
+  "logo": "Thumbnails/<Game>/assets/logo.png",
+  "logo_mask": {
+    "min_brightness": 110,
+    "min_y": 0
+  },
+  "end_title": [
+    "RUN 2",
+    "5H 39M  ·  83 ATTEMPTS ON THE FINAL CLIMB"
+  ],
+  "drafts": {
+    "flipbook": [
+      "flipbook"
+    ],
+    "counter": [
+      "counter",
+      "finale"
+    ],
+    "combined": [
+      "narrator",
+      "counter:10:0.7:0.28",
+      "finale:1.3",
+      "flipbook:2.0:4.0:1.4"
+    ]
+  }
+}

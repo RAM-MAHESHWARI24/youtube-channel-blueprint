@@ -33,6 +33,7 @@
       {"name": "m1_bicycle", "a": 1418.0, "b": 1434.0, "hud": [[0, 16.0, "m1_2_0"]]},
       {"name": "m1_save", "a": 1453.0, "b": 1464.0, "hud": [[0, 11.0, "m1_2_0"]]},
       {"name": "m1_ft", "a": 1670.0, "b": 1690.0, "hud": [[0, 20.0, "m1_ft"]]},
+      {"name": "card_m2", "card": {"eyebrow": "FIFA 23  ·  ARGENTINA vs ENGLAND", "title": "MATCH 2", "sub": "THE REMATCH", "lines": ["England want revenge"], "dur": 2.5, "bg_clip": {"a": 1798.0}}},
       {"name": "m2_eng_goal", "a": 1798.0, "b": 1832.0, "hud": [[0, 14.5, "m2_0_0"], [14.5, 34.0, "m2_0_1"]], "chapter": "Match 2: England strike first"},
       {"name": "m2_big_save", "a": 1842.0, "b": 1851.0, "hud": [[0, 9.0, "m2_0_1"]]},
       {"name": "m2_messi", "a": 1900.0, "b": 1940.0, "hud": [[0, 14.0, "m2_0_1"], [14.0, 40.0, "m2_1_1"]], "chapter": "Messi solo goal 1-1"},

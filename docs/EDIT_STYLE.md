@@ -56,7 +56,8 @@ The first highlight edit felt "short and choppy, not the same video flow". For s
 - **Avoid the template / "AI" look:** no Impact-with-outline everywhere, no boxes behind numbers, no typewriter text,
   no white flashes, no per-frame jitter. Clean condensed type with soft shadows, the game's own subtitle style for
   in-game lines, one continuous camera move.
-- Draft cold opens from the 360p proxies and let the human pick before fetching 4K.
+- Draft cold opens from the 360p proxies and let the human pick before fetching 4K (`$T/pipeline/cold_open.py`, see
+  [WORKFLOW.md](WORKFLOW.md) step 4).
 - Music: royalty-free only in finals (drafts can use synthesized sound, so no Content ID claims).
 
 ## Game commentary vs people talking
