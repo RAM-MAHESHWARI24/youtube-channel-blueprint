@@ -6,6 +6,9 @@ quality is downloaded only for the minutes that make the edit.
 All commands run **from inside your channel repo**; scripts live in `../yt-toolkit/` (`$T` below).
 Every step has a column in `TRACKER.md` (`python $T/pipeline/pipeline_status.py --write`).
 
+**Read the [game guide](games/README.md) for your game** (where the HUD is, what to cut, what the Shorts crop
+loses) and record the next stream with [STREAM_SETUP.md](STREAM_SETUP.md) in mind.
+
 **Before you start: check `TRACKER.md` "Already edited + published" and `NEXT_ACTIONS.md`.** Re-planning a
 stream that is already out is the most common wasted afternoon. Leftover pieces of a published stream become
 their own project.
@@ -106,7 +109,7 @@ Transitions, subtitles and pacing: [EDIT_STYLE.md](EDIT_STYLE.md). Human reviews
 
 ## 7. Publish
 
-Thumbnails: [THUMBNAILS.md](THUMBNAILS.md). Metadata: `projects/X/yt_metadata_<name>.json`
+Thumbnails: [THUMBNAILS.md](THUMBNAILS.md). Titles/descriptions: [SEO.md](SEO.md). Metadata: `projects/X/yt_metadata_<name>.json`
 (`templates/yt_metadata.example.json`). Then, in Studio by hand or with [Studio automation](STUDIO_AUTOMATION.md):
 upload + schedule → set the video language → upload the SRT → 3-way title+thumbnail A/B test → playlists →
 after the main is public, set each Short's Related video to it. Checklist: [PLAYBOOK.md §7](PLAYBOOK.md).

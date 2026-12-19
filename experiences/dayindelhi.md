@@ -14,6 +14,8 @@ minutes are fetched in 4K. A 6.5 h three-part co-op run becomes a 30–45 min ed
 Since Dec 2026 the owner also watches the planned cut as a `review.html` rough cut (360p proxies + the stream audio
 in sync, cards as text) and gives notes on that, before any 4K is fetched or rendered.
 
+Per-game lessons from these edits are in [docs/games/](../docs/games/README.md).
+
 ## Rules we added
 - Friends' names always stay: in the title, or at least the first line of the description + tags.
 - 🔴 prefix only on live streams, never on edited uploads.

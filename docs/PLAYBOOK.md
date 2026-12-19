@@ -19,6 +19,8 @@ views from searching the game name. So: fix the first 30 s and the packaging bef
 - Change one thing at a time; compare 4-week medians.
 
 ## 3. Thumbnails and titles
+Full rules: [SEO.md](SEO.md) (titles, descriptions, metadata, channel cleanup) and [THUMBNAILS.md](THUMBNAILS.md).
+
 - Must read at phone size (~240×135): one focal point, high contrast, 0–4 words, never text over eyes.
 - A/B tests (official): YouTube picks the winner by **watch-time share, not clicks**. Not available for Shorts.
   Small channels: tests run long; don't call them early.
@@ -33,7 +35,7 @@ views from searching the game name. So: fix the first 30 s and the packaging bef
 - Promise early what the end delivers (a counter, the summit, the final round).
 
 ## 5. Per-release checklist
-0. STORY.md written; cut list and Shorts picked from it.
+0. STORY.md written (after reading the [game guide](games/README.md)); cut list and Shorts picked from it.
 1. Cold open ≤10 s; re-hook by 0:30.
 2. Subtitles reviewed by a human; burned in + SRT uploaded.
 3. Audio -14 LUFS / -1 dBTP verified (`vod_edit.py qa`).

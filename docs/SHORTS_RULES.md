@@ -20,3 +20,33 @@ talking over random gameplay and swiped. These rules fixed it.
 
 Publishing: 1–2 days after their long video, **Related video** set to it (only possible once the long video is public).
 "Stayed to watch": ≥70% good, ~50% average, <30% weak (blog consensus; compare with your own median).
+
+## Layout: what the vertical crop cuts, and how we fixed it
+
+A 16:9 stream doesn't fit 9:16. Every problem below happened on a real Short and was caught (or missed) on its QA frame.
+
+**The stack that worked** (1440×2560, top to bottom), built with `vstack`/`pad`, not stacked full-frame overlays
+(3 RGBA overlays per frame ran at 0.25× realtime; `pad` + `vstack` was 5–6× faster):
+
+| Band | Height | What |
+|---|---|---|
+| Hook banner | ~220–280 px | stakes text + official game logo |
+| Game panel | ~630–1200 px | zoomed/panned gameplay, relocated HUD on top of it |
+| Caption seam | ~90–180 px | captions live here, between game and cam, never over faces or HUD |
+| Cam | ~660–850 px | the room/player cam, 16:9 crop so nobody is cut |
+| Footer | ~330–620 px | blurred, darkened extension of the cam: **no plain black bars**, and nothing important, because YouTube's Shorts UI (title, handle, Related-video chip, buttons on the right) covers it |
+
+**What went wrong and the fix**
+| Problem | Fix |
+|---|---|
+| Centre crop lost the ball / one fighter / the kill feed | zoom + pan keyframes on the action, or a full-width ("wide") game panel |
+| HUD (score, health bars, boss bar) cut off: no stakes | relocate the real HUD box from the 4K piece (`shorts_hud.py`), or rebuild it in the game's style |
+| Cam crop cut a player's torso/head when they leaned | crop the whole cam box at 16:9, or widen per Short; look at every QA frame |
+| Cam crop was 45% empty ceiling | crop tight to the people, not to the cam border |
+| Faces or captions under the Shorts UI at the bottom | keep the bottom ~25% for the blurred footer only |
+| Captions over the cam or the HUD | caption seam band between game and cam |
+| A tiny cam scaled up 4–7× looked mushy | 1440×2560 output (not 4K), light `unsharp`; long term record the cam separately ([STREAM_SETUP.md](STREAM_SETUP.md)) |
+
+Export Shorts at **1440×2560@60**: at that size and above YouTube uses its higher-bitrate encode (VP9), while 4K vertical
+only adds render time (a small cam crop has no extra detail to show).
+Per-game crop notes: [games/](games/README.md).

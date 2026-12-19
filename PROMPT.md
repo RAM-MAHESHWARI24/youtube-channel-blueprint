@@ -53,6 +53,9 @@ after the render's QA sheets.
 Optional, only if I ask: the YouTube Data API (owner accounts; `yt-toolkit/AGENT_GUIDE.md`) or Studio automation
 through my signed-in Chrome (`docs/STUDIO_AUTOMATION.md`: read the warnings to me first).
 
+When we edit a game that has no page in `youtube-channel-blueprint/docs/games/` yet, offer to draft one after the
+first edit (from `docs/games/README.md`'s outline).
+
 When we're done for the day: commit my channel repo (docs, plans, small images; never media, never secrets),
 and if we learned something other creators would benefit from, draft a page for
 `youtube-channel-blueprint/experiences/` and ask me if I want to contribute it.

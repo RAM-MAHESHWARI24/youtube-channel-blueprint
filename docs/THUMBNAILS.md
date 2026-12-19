@@ -37,3 +37,25 @@ Thumbnails/
 - Specs (official, checked Dec 2026): 16:9, JPG/PNG, min 640 px wide, 3840×2160 recommended, **50 MB** limit
   (was 2 MB until 2025). JPG q95 looks the same as PNG after YouTube re-compresses it, at ~1/5 the size.
   Don't upscale small images to hit 4K.
+
+## More rules from real sets
+- **Faces small or absent.** Either no face (dramatic key art, a boss, a split) or a crisp framed cam inset / cutout
+  at a sensible size. A giant face cutout distracted more than it sold.
+- **Real reaction frames from the payoff** (the summit, the save, the K.O.), picked by the human from
+  `face_candidates.py` sheets. Place each person where their cam was on stream (left player left).
+- **Per-episode faces:** cut facecams from *that* episode's frames and update the `EP-n` pill. Reuse another episode's
+  face only when this one's cam is washed out.
+- **Look at the competition first:** a reference sheet of the top ~20 thumbnails for the game shows the genre's style
+  (e.g. a tilted logo on a dark glow). Save it in `Thumbnails/<Game>/assets/reference/`.
+- **One focal point, 0–4 words**, never text over eyes. Read it at ~240×135 before upload.
+- Log every set in `Thumbnails/INDEX.md`, and **record the A/B winner** when the test ends.
+
+## Rendering gotchas
+- CSS `-webkit-text-fill-color: transparent` (gradient text) together with `-webkit-text-stroke` renders black or
+  invisible letters in Chromium. Use a solid fill + `-webkit-text-stroke: 8px #000; paint-order: stroke fill;`.
+- Wait for fonts before the screenshot (`document.fonts.ready`, then ~350 ms).
+- Pillow `ImageDraw` shapes with a semi-transparent fill **replace** the alpha underneath instead of blending: blend
+  colours yourself and draw opaque.
+- Render at 1280×720 while your face crops are ~300 px; a 4K render would upscale the faces and soften them. Capture
+  bigger crops (from 1440p/4K frames) before moving templates to 4K.
+- Look at every rendered JPG, HUD PNG and banner before upload. Automated checks don't see a washed-out pill or a clipped logo.

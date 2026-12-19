@@ -70,7 +70,7 @@ Doing it by hand instead? [docs/SETUP.md](docs/SETUP.md).
 |---|---|
 | [PROMPT.md](PROMPT.md) | The prompt you paste into your agent |
 | [channel-template/](channel-template/) | Skeleton of your private channel repo (copied once by `tools/new_channel.py`) |
-| [docs/](docs/) | The shared playbook: [workflow](docs/WORKFLOW.md), [edit style](docs/EDIT_STYLE.md), [Shorts rules](docs/SHORTS_RULES.md), [thumbnails](docs/THUMBNAILS.md), [packaging & cadence](docs/PLAYBOOK.md), [Studio automation](docs/STUDIO_AUTOMATION.md), [privacy](docs/PRIVACY.md), [setup](docs/SETUP.md) |
+| [docs/](docs/) | The shared playbook: [workflow](docs/WORKFLOW.md), [edit style](docs/EDIT_STYLE.md), [Shorts rules](docs/SHORTS_RULES.md), [thumbnails](docs/THUMBNAILS.md), [titles & SEO](docs/SEO.md), [packaging & cadence](docs/PLAYBOOK.md), **[per-game guides](docs/games/README.md)** (FIFA, Tekken, PUBG, Chained Together, Little Nightmares III…), [stream setup](docs/STREAM_SETUP.md), [Studio automation](docs/STUDIO_AUTOMATION.md), [privacy](docs/PRIVACY.md), [setup](docs/SETUP.md) |
 | [examples/](examples/) | Real files from @dayindelhi: a `STORY.md`, a `CUT_LIST.md`, an `edit.json` |
 | [experiences/](experiences/) | **Lessons from real channels** (add yours!): what worked, what broke, per niche |
 | [SHOWCASE.md](SHOWCASE.md) | Channels run with this blueprint |
