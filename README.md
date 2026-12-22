@@ -10,8 +10,8 @@ channel, wires in the [yt-toolkit](https://github.com/RAM-MAHESHWARI24/yt-toolki
 - **Channel housekeeping**: a full map of every video and playlist, titles/descriptions/tags in bulk, playlists, scheduling, subtitles.
 - **A memory**: every decision, edit plan and lesson lives in markdown in your repo, so next week's agent knows what this week's did.
 
-It is the system behind [@dayindelhi](https://www.youtube.com/@dayindelhi), a small Hindi/Hinglish gaming channel
-(co-op streams with friends), written down so you can copy it.
+It is the system behind [@SecondLastGame](https://www.youtube.com/@SecondLastGame) (formerly `@dayindelhi`), a small
+Hindi/Hinglish gaming channel (story campaigns + couch & online co-op with friends), written down so you can copy it.
 
 > ⭐ If this helps your channel, star the repo: it's how other creators find it.
 
@@ -70,7 +70,7 @@ Doing it by hand instead? [docs/SETUP.md](docs/SETUP.md).
 |---|---|
 | [PROMPT.md](PROMPT.md) | The prompt you paste into your agent |
 | [channel-template/](channel-template/) | Skeleton of your private channel repo (copied once by `tools/new_channel.py`) |
-| [docs/](docs/) | The shared playbook: [workflow](docs/WORKFLOW.md), [edit style](docs/EDIT_STYLE.md), [captions & speaker ID](docs/CAPTIONS_AND_SPEAKERS.md), [finding moments](docs/MOMENT_FINDING.md), [Shorts rules](docs/SHORTS_RULES.md), [thumbnails](docs/THUMBNAILS.md), [titles & SEO](docs/SEO.md), [packaging & cadence](docs/PLAYBOOK.md), **[per-game guides](docs/games/README.md)** (FIFA, Tekken, PUBG, Chained Together, Little Nightmares III…), [stream setup](docs/STREAM_SETUP.md), [Studio automation](docs/STUDIO_AUTOMATION.md), [privacy](docs/PRIVACY.md), [setup](docs/SETUP.md) |
+| [docs/](docs/) | The shared playbook: [workflow](docs/WORKFLOW.md), [edit style](docs/EDIT_STYLE.md), [captions & speaker ID](docs/CAPTIONS_AND_SPEAKERS.md), [finding moments](docs/MOMENT_FINDING.md), [Shorts rules](docs/SHORTS_RULES.md), [thumbnails](docs/THUMBNAILS.md), [channel branding](docs/BRANDING.md), [titles & SEO](docs/SEO.md), [packaging & cadence](docs/PLAYBOOK.md), **[per-game guides](docs/games/README.md)** (FIFA, Tekken, PUBG, Chained Together, Little Nightmares III…), [stream setup](docs/STREAM_SETUP.md), [Studio automation](docs/STUDIO_AUTOMATION.md), [privacy](docs/PRIVACY.md), [setup](docs/SETUP.md) |
 | [yt-toolkit SCRIPTS.md](https://github.com/RAM-MAHESHWARI24/yt-toolkit/blob/main/SCRIPTS.md) | What every toolkit script does: inputs, outputs, options, traps, and which workflow step uses it |
 | [examples/](examples/) | Real files from @dayindelhi: a `STORY.md`, a `CUT_LIST.md`, an `edit.json` |
 | [experiences/](experiences/) | **Lessons from real channels** (add yours!): what worked, what broke, per niche |

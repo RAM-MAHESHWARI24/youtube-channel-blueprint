@@ -8,7 +8,7 @@ stream analyses, thumbnails, logs. Keep it private.
 2. `TRACKER.md` (edit queue + "Already edited + published") and `NEXT_ACTIONS.md`. **Never plan or download a
    stream that is already edited.**
 3. The shared playbook in `../youtube-channel-blueprint/docs/` (WORKFLOW, EDIT_STYLE, CAPTIONS_AND_SPEAKERS,
-   MOMENT_FINDING, SHORTS_RULES, THUMBNAILS, SEO, PLAYBOOK, PRIVACY, STREAM_SETUP) and
+   MOMENT_FINDING, SHORTS_RULES, THUMBNAILS, BRANDING, SEO, PLAYBOOK, PRIVACY, STREAM_SETUP) and
    **`docs/games/<game>.md` for the game you're editing**. `git pull` it now and then; it gets updated.
 
 ## Where things are

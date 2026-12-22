@@ -13,8 +13,15 @@ From @dayindelhi's Tekken 7 edits (same-room couch versus, 1080p and 4K streams,
 ## Who is who
 - **Never decide who plays which character from the screen side or the counter.** In one stream the players swapped
   controllers mid-match. Rounds 2–3 were the other person, and the "winner" in the plan was wrong until the host
-  corrected it. Check the audio ("main haara hoon"), the cam (who has the controller up), and ask the human.
+  corrected it. Check the audio, pull 1080p room-cam strips at character-select and win-pose screens (who has which
+  controller up), and ask the human.
+- **Automating match maps across marathon nights:** detect match start/end boundaries from the top health-bar HUD lines,
+  read which side the `WINS` streak counter sits on, and pair each match with a cam strip + select/win-pose frame so a
+  2-hour couch session becomes a verified match table (`data/results.csv`) in minutes.
 - Character switches are story ("panics and switches to a third fighter"): put them in the HUD tag line.
+- **Rivalry & "mashing vs learning" arcs across nights:** logging head-to-head match records (`data/results.csv`) turns
+  separate uploads into a real progression story (e.g. a player climbing from 25% → 40% → 67% → 100% win rate across
+  four couch sessions, or a 12-0 streak).
 
 ## What to cut
 - Stage select and character select: trim to **~3–4 s** (keep the "VS" screen; it introduces the matchup).
@@ -25,8 +32,12 @@ From @dayindelhi's Tekken 7 edits (same-room couch versus, 1080p and 4K streams,
   a highlight reel.
 
 ## The story shape
-- Unit = **match** (best of 3 rounds); the set score is the story (0-2 down → 8 straight wins).
-- **Cold open:** a "PERFECT" or the final K.O. with the losing side's reaction, plus the badge showing the stakes (0-2).
+- Unit = **match** (best of 3 rounds); the set score is the story (0-2 down → 8 straight wins, or a 12-0 streak).
+- **Rage Art / Super move = the stakes beat:** in casual friend groups where nobody reliably blocks supers, *"rage glow
+  activates → super startup freeze → lands or whiffs → couch reaction"* decides most close rounds and is the strongest
+  mid-match climax and Short hook.
+- **Cold open:** a Rage Art turnaround, a "PERFECT", or the final K.O. with the losing side's reaction, plus the badge
+  showing the stakes (0-2).
 - **Ending:** the funniest talk usually happens over the static rematch dialog. Hold "YOU WIN" full screen, then
   push in to the room cam (~0.8 s ease-in-out) for the outro, fade out over the last 0.5 s. Captions move down when the cam
   is full screen.

@@ -23,8 +23,20 @@ So: **the cold open + packaging are the whole game** — fix the first 40 s befo
 - Publish ~1–2 h before your audience's peak (Studio → Audience → "When your viewers are on YouTube").
 - Change one thing at a time; compare 4-week medians.
 
-## 3. Thumbnails and titles
-Full rules: [SEO.md](SEO.md) (titles, descriptions, metadata, channel cleanup) and [THUMBNAILS.md](THUMBNAILS.md).
+## 2b. Recurring rivalries and on-stream roles (friends / squad channels)
+- **Head-to-head ledger (`data/results.csv` → `docs/RESULTS.md`):** log every 1v1 match and set (`player, opponent,
+  game, W/L/D, score, stream`) as you write `STORY.md`. Real numbers turn isolated videos into multi-week storylines
+  (*"20-4 rivalry"*, *"25% → 100% win-rate progression across 4 nights"*, *"even 3-2 rivalry in FIFA vs blowout in
+  Tekken"*).
+- **Private on-stream persona notes (`docs/PEOPLE.md`, private repo only):** once you have speaker-labelled transcripts
+  and match logs across several streams, jot down each regular's **on-camera role** (*planner/narrator*, *urgent
+  real-time caller & deadpan one-liner*, *trash-talker who gets instant karma*, *game specialist*) and have the host
+  confirm ✔/✘. Use it to write truer titles and pick stronger Short hooks — and never commit `PEOPLE.md` to a public
+  repo ([PRIVACY.md](PRIVACY.md)).
+
+## 3. Channel branding, thumbnails and titles
+Full rules: [BRANDING.md](BRANDING.md) (channel name, `@handle`, circular avatar, translucent watermark, banner),
+[SEO.md](SEO.md) (titles, descriptions, metadata, channel cleanup), and [THUMBNAILS.md](THUMBNAILS.md).
 
 - Must read at phone size (~240×135): one focal point, high contrast, 0–4 words, never text over eyes.
 - A/B tests (official): YouTube picks the winner by **watch-time share, not clicks**. Not available for Shorts.

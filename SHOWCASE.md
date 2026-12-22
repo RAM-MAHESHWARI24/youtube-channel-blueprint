@@ -4,4 +4,4 @@ Add yours with a pull request: one row, and an [experience page](experiences/) i
 
 | Channel | Niche | Language | What they use | Experience |
 |---|---|---|---|---|
-| [@dayindelhi](https://www.youtube.com/@dayindelhi) | Co-op gaming streams with friends (FIFA, Tekken, Chained Together, PUBG) → edited highlights + Shorts | Hindi / Hinglish | Full workflow, HTML thumbnails, Studio automation | [dayindelhi.md](experiences/dayindelhi.md) |
+| [@SecondLastGame](https://www.youtube.com/@SecondLastGame) *(formerly `@dayindelhi`)* | Story playthroughs + couch & online co-op with friends (FIFA, Tekken, Chained Together, PUBG, TLOU2) → edited highlights + Shorts | Hindi / Hinglish | Full workflow, HTML thumbnails, channel rebrand, Studio automation | [dayindelhi.md](experiences/dayindelhi.md) |

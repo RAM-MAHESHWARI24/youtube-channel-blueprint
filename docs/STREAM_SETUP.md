@@ -14,6 +14,7 @@ afterwards.
 | Cam | a ~440×240 cam baked into a 1080p frame can't be made sharp in a vertical Short | bigger cam box, or **record the cam separately** (OBS Source Record, or a wide side-by-side canvas) for crisp Shorts |
 | Cam position | cam over the game's HUD or where captions go | a corner the game doesn't use; note it per game ([games/](games/README.md)) |
 | Mic levels | screams clipping at 0 dBFS | peaks around -6 dB; the edit normalizes to -14 LUFS anyway |
+| Controller input display *(optional, fighting/sports games)* | room cam cuts off players' hands, making it impossible to measure button-mashing vs blocking later | add a per-controller input-display source in OBS (recorded locally or tucked out of the main frame) |
 
 **Privacy in the stream itself:** close WhatsApp/mail/Discord, use a scene without the desktop for breaks, never show
 the stream key, your cam tool's director link, your own YouTube watch/Studio page (creates caption self-replays and

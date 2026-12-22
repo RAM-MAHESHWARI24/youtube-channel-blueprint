@@ -18,8 +18,19 @@ talking over random gameplay and swiped. These rules fixed it.
    cut. 20–60 s. **The first second is already the action**: no setup line at 0:00.
 5. **QA grid** per Short must show the HUD and the payoff frame.
 
-Publishing: 1–2 days after their long video, **Related video** set to it (only possible once the long video is public).
-"Stayed to watch": ≥70% good, ~50% average, <30% weak (blog consensus; compare with your own median).
+Publishing:
+- **One Short per time slot** (e.g. one daily `13:00` slot). Always verify live Studio schedule times (`studio_ops.py
+  info`) before scheduling — two Shorts firing in the same slot split impressions and tank the weaker one; move clashes
+  with `reschedule`.
+- **Every Short points somewhere:** include a direct `Full edited video` or `Full live stream` link in the Short's
+  description at upload, and register the Short + its parent video's publish date in `data/shorts_links.csv` so
+  **Related video** (`set-related` / `link-shorts`) is set the day the long video goes public (Studio blocks pointing
+  Related video to a still-private scheduled main upload).
+- **Rescuing a strong moment that flopped (~30% stayed-to-watch):** if the joke/event was great in the room but viewers
+  swiped, check the first 2 seconds. Re-cutting from the 4K source to **start mid-action** (cutting meta setup talk),
+  zooming in so characters/faces fill the panel, sharpening the top stakes banner, and ending cleanly on a loopable
+  payoff line rescues clips that failed on framing rather than content.
+- "Stayed to watch": ≥70% good, ~50% average, <30% weak (blog consensus; compare with your own median).
 
 ## Layout: what the vertical crop cuts, and how we fixed it
 

@@ -26,6 +26,8 @@ highlight edit doesn't protect anyone while the raw VOD stays public.
 ## People
 - Ask everyone before naming them in titles, showing their face in thumbnails, or adding them to `People/`.
   Record the answer in `channel.json` (`ok_to_name`) or RULES.md. Respect "leave me out" in old videos too.
+- **On-stream persona notes** (`docs/PEOPLE.md` — speech habits, play styles, rivalry quirks summarized from transcripts)
+  stay **strictly inside your private channel repo**: never copy them into public docs or shared repos.
 - **Voice profiles** (`speaker_id.py`, `data/voices/*.npy`) are biometric data. Opt-in only, gitignored, never
   shared, deleted on request. You can do everything without them.
 

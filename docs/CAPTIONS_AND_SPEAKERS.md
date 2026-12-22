@@ -138,9 +138,10 @@ per-stream delay by aligning Silero VAD speech onsets against caption starts bef
 
 ## 4. Per-window transcript check before locking a cut list
 
-Before fetching 4K or writing final subtitles, generate a **`TRANSCRIPT.md`** for the rows in `CUT_LIST.md` combining
-`json3` word spans, speaker labels (`A` hand mark, `A·` bundle/auto, `a? 68%` guess), and laughter peaks
-([MOMENT_FINDING.md](MOMENT_FINDING.md)):
+Before fetching 4K or writing final subtitles, generate a **`TRANSCRIPT.md`** for the rows in `CUT_LIST.md`
+(`$T/pipeline/window_transcript.py`) combining `json3` word spans, speaker labels (`A` hand mark, `A·` bundle/auto,
+`a? 68%` guess — or `?` straight from `hi`/`en` `json3` on a brand-new stream before any speaker model exists), and
+laughter peaks ([MOMENT_FINDING.md](MOMENT_FINDING.md)):
 
 1. **Speaker verification on every quoted beat:** catches swapped attributions in cold opens and punchlines before
    you colour or title them.

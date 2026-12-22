@@ -26,16 +26,18 @@ programs your logged-in session.
 | Task | Command |
 |---|---|
 | Upload + schedule (from a metadata JSON) | `upload projects/X/yt_metadata_x.json [--only K]` |
+| Reschedule a queued upload (channel time zone) | `reschedule <vid> "<YYYY-MM-DD HH:MM>"` |
 | Playlists (batch JSON of ops) | `run data/playlist_ops/<batch>.json` (`meta_to_batch.py` builds one from metadata) |
 | Video language (before subtitles!) | `set-language <vid> <lang>` |
 | Upload subtitles | `upload-srt <vid> <file.srt>` |
 | Download auto-captions (owner route, no rate limit) | `download-captions <vid> [--lang <row name>]` |
 | 3-way title + thumbnail A/B test | `ab-test projects/X/yt_metadata_x.json` |
-| Shorts Related video | `set-related <short> <main>` (only after the main is public) |
-| Description / tags | `set-meta <vid> --desc-file F --add-tags T..` |
+| Shorts Related video + description funnel links | `set-related <short> <main>` / `link-shorts` (`data/shorts_links.csv`, after main is public) |
+| Description / tags / handle bulk-replace | `set-meta <vid> --desc-file F --add-tags T..` / `replace-desc --old @old --new @new` |
+| Channel branding / profile description | `channel-profile` (owner account only; see [BRANDING.md](BRANDING.md)) |
 | Visibility | `set-visibility <vid> PRIVATE/UNLISTED/PUBLIC` |
 | Bulk titles / tags | `retitle` (`data/title_drafts.csv`), `retag` (`data/tag_plan.csv`) |
-| Quick look / analytics | `info <vid>..` / `analytics <vid>..` |
+| Per-video / 28-day channel analytics | `info <vid>..` / `analytics <vid>..` / `channel-analytics` |
 
 ## Lessons that cost us something
 - **Wrong video overwritten (fixed):** a page navigation was silently cancelled by Studio's "leave page?" prompt, and

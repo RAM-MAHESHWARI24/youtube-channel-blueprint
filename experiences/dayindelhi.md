@@ -1,7 +1,8 @@
-# @dayindelhi: co-op gaming streams with friends
+# @SecondLastGame (formerly `@dayindelhi`): story & co-op gaming with friends
 
-- **Channel:** [youtube.com/@dayindelhi](https://www.youtube.com/@dayindelhi) · **Niche:** same-room and online co-op
-  (FIFA 23, Tekken 7, Chained Together, PUBG, Little Nightmares III, SWAT Commander) · **Language:** Hindi / Hinglish
+- **Channel:** [youtube.com/@SecondLastGame](https://www.youtube.com/@SecondLastGame) *(rebranded Dec 2026 from `@dayindelhi`)* ·
+  **Niche:** single-player story playthroughs + same-room and online co-op (FIFA 23, Tekken 7, Chained Together, PUBG,
+  Little Nightmares III, SWAT Commander, The Last of Us Part II) · **Language:** Hindi / Hinglish
 - **Setup:** Windows 11 thin laptop (Intel iGPU → `qsv`; 24 GB RAM) for editing, Studio work and reviews + a second
   Windows laptop (RTX 3070) running GPU batch queues (ECAPA speaker embeddings, AudioSet laughter events, Whisper
   fallback), Claude Code, Studio automation (manager access, so no OAuth API)
@@ -15,9 +16,9 @@ second. The owner checks the cut list and watches a playable `review.html` rough
 stream audio in sync, live cards, shrinking progress trackers, speaker-coloured subs with `?` flags on guesses)
 before any final render runs. A 6.5 h three-part co-op run becomes a ~30 min edit plus 4–7 gate-checked Shorts.
 
-Per-game lessons from these edits are in [docs/games/](../docs/games/README.md); caption/speaker and highlight-finding
-details are in [docs/CAPTIONS_AND_SPEAKERS.md](../docs/CAPTIONS_AND_SPEAKERS.md) and
-[docs/MOMENT_FINDING.md](../docs/MOMENT_FINDING.md).
+Per-game lessons from these edits are in [docs/games/](../docs/games/README.md); caption/speaker, highlight-finding,
+and rebranding details are in [docs/CAPTIONS_AND_SPEAKERS.md](../docs/CAPTIONS_AND_SPEAKERS.md),
+[docs/MOMENT_FINDING.md](../docs/MOMENT_FINDING.md), and [docs/BRANDING.md](../docs/BRANDING.md).
 
 ## Rules we added
 - Friends' names always stay: in the title, or at least the first line of the description + tags.
@@ -33,7 +34,17 @@ details are in [docs/CAPTIONS_AND_SPEAKERS.md](../docs/CAPTIONS_AND_SPEAKERS.md)
 - **Leave mixed-language raw streams set to English in Studio** so YouTube auto-generates the Hindi (`a.hi`) ASR track.
 - A/B set = 1 polished standard + 2 bold creative thumbnails; faces from that stream's frames, picked by the owner.
 - Profanity kept raw but logged with timestamps; sensitive jokes never in titles/thumbnails/Shorts/cold opens.
-- Long videos at 22:00, Shorts at 13:00 (1–2 days after the main video, Related video linked once public).
+- **Long videos at 22:00, Shorts at 13:00 (strictly one Short per slot):** verify live Studio schedule times (`info`),
+  include direct `Full video` / `Full stream` links in Short descriptions at upload, and track parent publish dates in
+  `data/shorts_links.csv` so `set-related` runs the day the main video goes public.
+- **Head-to-head rivalry ledger (`data/results.csv`) & private persona notes (`docs/PEOPLE.md`):** log every 1v1 set
+  and progression arc across nights (e.g. Tekken win rate climbing 25% → 40% → 67% → 100%, 12-0 streak; Rage Art as the
+  deciding stakes beat) and summarize on-camera roles strictly inside the private repo.
+- **Rebranded off the city-vlog name (`@dayindelhi` → `@SecondLastGame`):** checked 25+ candidates against handle,
+  game-title, medical-prefix, and 3-letter acronym (`SLG`) collisions; paired a shine-free matte circular avatar
+  (in burned-subtitle colors `#8CFF8C` + `#FFE14D`) with a pure-white `STORY • CO-OP • LATE NIGHT` banner and a
+  translucent frosted-white corner watermark so dark story cutscenes (*TLOU2*) never clash, then bulk-swapped `@dayindelhi`
+  across 31 descriptions (`replace-desc`).
 
 ## What the agent got wrong, and the fix
 | What happened | Fix / rule |
@@ -53,6 +64,9 @@ details are in [docs/CAPTIONS_AND_SPEAKERS.md](../docs/CAPTIONS_AND_SPEAKERS.md)
 | Two identical 4K sheet jobs ran in parallel for 2 hours | Check running ffmpeg processes before starting a long job |
 | Hand-clicked around Studio for every task; analytics screenshot clipped off the retention graph | One script command per Studio task; wait for Engagement cards in a tall viewport |
 | Rendered full 4K edits before review, costing hours per revision | Preview on `review.html` first, use `vod_edit.py main --only <seg>` for risky cards/tags, render full 4K once |
+| ~600 public Shorts clipped from third-party stand-up shows trained YouTube on comedy viewers (94% new viewers, 88% of returning viewers Shorts-only, gaming long-form CTR 0.7–2.2% / ~25 s AVD) + YPP reused-content block | Keep one original niche per channel; move third-party clipped Shorts to Private in reversible batches (owner decision) |
+| Two Shorts scheduled into the same `13:00` slot (one stalled at 105 views vs 600–1,200); another Short opened on a wide static shot + setup talk (30.5% stayed) | One Short per slot verified live in Studio (`reschedule` clashes); re-cut flopped framing from 4K starting mid-fight with bigger fighters + stakes banner |
+| Two live streams went out titled "Tekken 7" with previous night's FIFA tags and no description | Fix live title, chapters, `🎮 Players:` line, promised links, and tags immediately after every stream |
 
 ## Numbers (measured Dec 2026)
 - **Early long-form retention & CTR (tiny Browse samples):** Tekken edit (8:15) got 1.4% CTR (951 impressions) and
@@ -97,9 +111,10 @@ Recorded here from a read-only audit of the private repo so nothing is forgotten
      they're found (or unlist the VOD until trimmed).
 3. **Parser bugs in `scripts/window_transcript.py` corrupting `TRANSCRIPT.md` edge checks:**
    - `parse_cutlist()` matches timestamps with `r"\d+:\d\d(?::\d\d)?"`, **stripping fractional tenths** (`.5`, `.6`,
-     `.8`). After v3/v4 cut lists were snapped to tenths (`7:14.5`, `2:32.7`), re-running `window_transcript.py`
-     truncated them back to integer seconds (`7:14`, `2:32`) and kept printing false-positive *"cuts inside a spoken
-     line"* edge warnings across all four `TRANSCRIPT.md` files.
+     `.8`) — note that `yt-toolkit/pipeline/window_transcript.py` (`76fd607`) inherited this same regex. After v3/v4
+     cut lists were snapped to tenths (`7:14.5`, `2:32.7`), re-running `window_transcript.py` truncated them back to
+     integer seconds (`7:14`, `2:32`) and kept printing false-positive *"cuts inside a spoken line"* edge warnings
+     across all four `TRANSCRIPT.md` files.
    - Dropped rows are skipped only when column 0 has `~~id~~` (`~~3b~~`), so rows marked `**DROPPED in v2**` in the
      content column (Little Nightmares rows `2, 7, 11, 14` and skip row `6x`) are still transcribed and flagged.
    - Splitting on `+` misparses parenthetical fast-forward notes like `2:17.6 → 3:17.6 (+ 10 s of 3:17.6–4:50)` as a
@@ -117,12 +132,13 @@ Recorded here from a read-only audit of the private repo so nothing is forgotten
    - One PUBG stream (`_Q1s…`) recorded as set to **Unlisted** on Dec 17 was discovered to be **Private** on Dec 22
      with no log of what changed it, and `data/set_language_hi_todo.txt` did not match the actual pre-change languages
      of the 755 videos touched by `set_language_all.sh`. Every write command needs an append-only before/after audit log.
-6. **89 scripts in `DayInDelhi-YT/scripts/` diverging from `yt-toolkit` + missing root `AGENTS.md` / `RULES.md` / `TRACKER.md`:**
+6. **89+ scripts in `DayInDelhi-YT/scripts/` diverging from `yt-toolkit` + missing root `AGENTS.md` / `RULES.md` / `TRACKER.md`:**
    - Because `DayInDelhi-YT` predates `channel-template/`, it lacks root `AGENTS.md`, `RULES.md`, and `TRACKER.md`
-     (scattering rules across 15 docs) and keeps 89 scripts locally — mixing one-off legacy renderers
-     (`vod_render_fifa23_*.py`) with ~18 general tools built Dec 19–22 (`moments.py`, `yt_words.py`,
-     `speaker_model.py`, `speaker_review.py`, `speaker_bundles.py`, `speaker_rules.py`, `window_transcript.py`,
-     `legion_run.py`, plus updates to `vod_edit.py` and `yt_playlist_ops.py`) that still need porting to `yt-toolkit`.
+     (scattering rules across 15+ docs) and keeps ~90 scripts locally — mixing one-off legacy renderers
+     (`vod_render_fifa23_*.py`) with general tools built Dec 19–22 (`window_transcript.py`, `reschedule`, and
+     `channel-analytics` were ported in `yt-toolkit` `76fd607`, while `moments.py`, `yt_words.py`, `speaker_model.py`,
+     `speaker_review.py`, `speaker_bundles.py`, `speaker_rules.py`, `tekken_matches.py`, `results_table.py`,
+     `legion_run.py`, and `replace-desc` / `link-shorts` / `channel-profile` still await porting).
 
 ## Tips for co-op / friends channels
 - The best material is the banter around an on-screen event (a missed penalty, a friendly-fire scare), not the banter alone.

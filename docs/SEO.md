@@ -50,13 +50,20 @@ Three kinds, each video in a fixed small number: **game library** (every video o
 **format** (Edited highlights, Shorts, couch vs online). People are tracked as data (`data/video_people.csv`), not as
 playlists. The name in the title makes channel search work.
 
-## Channel cleanup (one-time audit)
-An audit of an older channel found these. Each one hurts search or looks abandoned:
-- personal / non-gaming videos left public on a gaming channel (unlist them; one niche per channel),
+## Channel cleanup (one-time audit — and after every live stream)
+An audit of an older channel found these. Each one hurts search, poisons recommendations, or looks abandoned:
+- **unoriginal / third-party clipped Shorts** (e.g. stand-up comedy or TV clips on a gaming channel): trains YouTube to
+  show your gaming thumbnails to non-gamers and triggers YPP **"reused content"** rejection (official). Move them to
+  **Private** in batches (reversible) rather than deleting;
+- personal / non-gaming videos left public on a gaming channel (unlist or privatize them; one niche per channel),
+- **new live streams inheriting yesterday's title/tags from OBS or Studio defaults** (e.g. a football stream going out
+  titled as a fighting game with last night's tags and an empty description): verify frames and fix title, chapters,
+  `🎮 Players:` line, and tags **immediately after every stream**;
 - date-only titles and raw file names (`VID_2025…`), typos, titles cut off mid-word or ending in `|`,
 - dead streams under 2 minutes (unlist),
 - duplicate titles, and an old Upload Defaults description pasted into every new video (clear it in Studio settings).
 `channel/build_channel_map.py` lists most of these. Fix in batches, dry run first, never during an A/B test.
+Renaming your channel or `@handle`? Follow [BRANDING.md](BRANDING.md) and bulk-swap old `@handles` across descriptions.
 
 ## Thumbnails and titles are tested together
 A 3-way A/B test pairs each title with a thumbnail. YouTube picks the winner by **watch-time share, not clicks**

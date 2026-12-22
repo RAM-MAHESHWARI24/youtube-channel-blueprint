@@ -3,6 +3,9 @@
 Status: draft v1 (<date>). Sources: `vod/<VID>/sheets_hr/` (hi-res, one frame per ~5 s), `sheets_overview/`,
 `audio_peaks.txt`, captions `vod/<VID>/yt_auto_<lang>.srt` + `digest.md`.
 People: codes from `channel.json` (H = …, K = …).
+Sides & head-to-head results (for 1v1 / sports / versus streams — add confirmed rows to `data/results.csv`):
+- Who is P1 / P2 (or which team/character per match; note any controller swaps): …
+- Match results (`player vs opponent | game | score / W-L-D`): …
 Layout: where each cam is; where the HUD elements are (score/clock, health bars, kill feed, boss bar). Shorts need them.
 
 ## Never use
