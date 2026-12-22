@@ -9,10 +9,18 @@ Shorter notes from @dayindelhi's edits. Move a game to its own page once it has 
   When one player dies early, the other's solo run on body cam carries the video. The stamp shows their game name; ask
   them if that's fine.
 - Each **mission/attempt is a unit**: title card on restarts ("ATTEMPT 2") and on new rules ("BOMB THREAT ·
-  ONE-SHOT").
+  ONE-SHOT"). When the video's angle is failing every attempt, make it readable with a shrinking **`MISSION 1 · 2 · 3`**
+  corner tracker (`✗` filling in on each failed try).
+- **Unresolved cold open:** don't put the final ending wipe (e.g. throwing a flash/grenade on yourself) in the cold
+  open — tease the bomb-timer hunt (*"three minutes left… where is the bomb?"*) and save the self-grenade white-out
+  for the ending punchline.
+- **Read the transcript — audio finders miss the comedy:** tactical co-op jokes (*"you're my commanding officer, bro,
+  no responsibility on me"*, *"I was about to shoot my leader"*) are calm deadpan talk; multi-signal action ranking hit
+  only ~36% recall here vs 70%+ on zombie shooters ([../MOMENT_FINDING.md](../MOMENT_FINDING.md)).
 - Cut briefings, loading and restarts; 8× through slow dark-door fiddling (keep ~10 s); the under-door camera
   "NO SIGNAL / CHANGING POSITION" shot is worth keeping.
-- The taskbar flashes in the first seconds of a stream: never use.
+- The taskbar flashes in the first seconds of a stream, and closing the game can expose the desktop or Studio
+  stream-key panel: never use.
 
 ## Story games (The Last of Us Part II, single-player)
 - When the player barely talks, **chapter title cards carry the story** (dip-to-black, game-style white text). Inside a

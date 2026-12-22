@@ -4,11 +4,13 @@ Research + our own channel's numbers. **Most web numbers come from creator/vendo
 as starting hypotheses and judge everything against your own channel's medians. Facts from YouTube Help are marked (official).
 
 ## 1. Read your own numbers first
-Snapshot Studio Analytics 48 h and 7 days after each release (CTR, % still watching at 0:30, average % viewed,
-Shorts "stayed to watch"). Keep a small table in your channel repo. What @dayindelhi's first table showed (Dec 2026):
-long edits lost almost everyone around 1:00 (11–13% average viewed), long-form CTR was 0–1.7%, and Shorts whose first
-second was already the joke beat Shorts that opened on a setup line (63% vs 27–41% stayed). One Short got 34% of its
-views from searching the game name. So: fix the first 30 s and the packaging before worrying about cadence.
+Snapshot Studio Analytics 48 h, 7 days and 28 days after each release (CTR, % still watching at 0:30, full Engagement
+retention curve screenshot, average % viewed, Shorts "stayed to watch"). Keep a learn-loop table in your channel repo
+mapping mid-video dips and rewatch bumps back to specific clips ([MOMENT_FINDING.md §4](MOMENT_FINDING.md)). What
+@dayindelhi's first curves showed (Dec 2026): one 8-min edit lost ~85% of viewers by 0:40 with 1.4% CTR because the
+opening didn't immediately deliver what the click promised, while Shorts whose first second was already the joke beat
+Shorts that opened on a setup line (63% vs 27–41% stayed). One Short got 34% of its views from searching the game name.
+So: **the cold open + packaging are the whole game** — fix the first 40 s before worrying about cadence.
 
 ## 2. Cadence
 - No official number. Weekly long-form is the common small-channel baseline; per-video performance peaked at
@@ -29,10 +31,13 @@ Full rules: [SEO.md](SEO.md) (titles, descriptions, metadata, channel cleanup) a
   Tags matter little (official). Upload the SRT.
 
 ## 4. Cold opens and hooks
-- **First 5–10 s = the payoff or the most chaotic moment**, cut tight, no logo, no intro card. Then one line of setup and go.
-- Show the result first ("82 falls later…") or a <10 s teaser of 2–3 best moments.
-- **Re-hook at 25–35 s**: a new question or joke. Aim for ≥50–70% still watching at 0:30.
-- Promise early what the end delivers (a counter, the summit, the final round).
+- **Frame 1 = the literal promise of the title/thumbnail, already happening** (no logo, no lobby, no warm-up match;
+  one theme per video).
+- **Best tension beat, unresolved (< 25–35 s):** voice + friend + stake in the first seconds, cut *before* the payoff
+  (never spoil your ending punchline in the cold open). Put the title card ≤ 3.5 s *after* the hook, over moving footage.
+- **First 60 s:** deliver the stake, the co-op dynamic, and one mini-payoff before slowing down for setup. Aim for
+  ≥ 50–70% still watching at 0:30.
+- Promise early what the end delivers (a counter, a mission tracker, the summit, the final round).
 
 ## 5. Per-release checklist
 0. STORY.md written (after reading the [game guide](games/README.md)); cut list and Shorts picked from it.

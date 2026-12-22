@@ -16,13 +16,19 @@ Output: `Thumbnails/<Game>/templates/<name>.html` → `Thumbnails/rendered_png/<
 ```
 Thumbnails/
 ├── INDEX.md            every thumbnail made / uploaded / A/B tested (keep unused variants: your swap pool)
-├── People/             reference crops of each person (private!), cutouts
-├── rendered_png/       lossless masters (gitignored)
+├── People/             small curated reference crops of each person (private!; gitignore `People/candidates/` dumps)
+├── rendered_png/       lossless masters (gitignored — never force-add)
 └── <Game>/
-    ├── *.jpg           final 16:9 uploads
+    ├── *.jpg           final 16:9 uploads (~200–500 KB at 1280×720 q95)
     ├── templates/      HTML sources
-    └── assets/         official logos, key art, screenshots (reuse them for every video of that game)
+    └── assets/         official logos, key art (gitignore raw 4K `src/` dumps and per-variant `__bg.png` cutouts)
 ```
+
+> **Git hygiene warning:** Never bypass `.gitignore` with `git add -f` on raw 4K frame captures, `rendered_png/`
+> masters, `People/candidates/` contact sheets, or duplicated multi-megabyte `__bg.png` cutouts. One channel grew its
+> private git repo past **900 MB in `Thumbnails/` alone** in a week doing that. Keep heavy source frames and lossless
+> intermediates in your external media folder or gitignored; commit only HTML templates, `INDEX.md`, reusable logos,
+> and final compressed `.jpg` uploads.
 
 ## Rules that worked
 - **A/B set = 1 polished standard + 2 bold creative.** Name them `_a_standard`, `_b_creative`, `_c_creative`.

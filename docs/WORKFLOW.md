@@ -8,7 +8,9 @@ Every step has a column in `TRACKER.md` (`python $T/pipeline/pipeline_status.py 
 What every script does, with all its options and traps: the toolkit's [SCRIPTS.md](https://github.com/RAM-MAHESHWARI24/yt-toolkit/blob/main/SCRIPTS.md).
 
 **Read the [game guide](games/README.md) for your game** (where the HUD is, what to cut, what the Shorts crop
-loses) and record the next stream with [STREAM_SETUP.md](STREAM_SETUP.md) in mind.
+loses), [CAPTIONS_AND_SPEAKERS.md](CAPTIONS_AND_SPEAKERS.md) for word-timed captions and speaker colours,
+[MOMENT_FINDING.md](MOMENT_FINDING.md) for multi-signal highlight ranking, and record the next stream with
+[STREAM_SETUP.md](STREAM_SETUP.md) in mind.
 
 **Before you start: check `TRACKER.md` "Already edited + published" and `NEXT_ACTIONS.md`.** Re-planning a
 stream that is already out is the most common wasted afternoon. Leftover pieces of a published stream become
@@ -30,8 +32,15 @@ python $T/pipeline/find_blacks.py VID             # vod/VID/blacks_center.txt: f
 digest in step 3 then shows `[N falls]` per minute, and cold-open counters are built from it. Check a sample
 against frames first: network drops are blacks too.
 
-- **Captions:** YouTube's auto-captions beat CPU Whisper on loud game audio + shouting. A video with **no
-  language set** in Studio gets no auto-captions: set it (Studio → Details → Language), wait a few hours.
+- **Captions + word times:** YouTube's auto-captions beat local Whisper on loud game audio + shouting. Always
+  fetch YouTube's `json3` word-timed track too (`yt-dlp --skip-download --write-auto-subs --sub-format json3`,
+  spaced ~20 s between videos): `.srt` has overlapping *display* spans, whereas `json3` gives each line's real
+  speech span (first word .. last word), which cuts speaker-ID errors in half and stops subtitle overlap
+  ([CAPTIONS_AND_SPEAKERS.md](CAPTIONS_AND_SPEAKERS.md)).
+- **Video-language trap (observed Dec 2026):** a video with no language set may get no auto-captions, **but** on
+  mixed-language (code-switched) streams, setting Studio's video language to the non-English language can *stop*
+  YouTube from generating an auto track while leaving it on English lets YouTube auto-detect the spoken track
+  (`a.<lang>`). Test on 1–2 videos and check `yt-dlp --list-subs` before changing video language in bulk.
 - HTTP 429 / "confirm you're not a bot": stop, retry in 20–60 min. Don't work around it with cookies.
 
 ## 2. Hi-res frame sheets, then delete the big file
@@ -62,14 +71,18 @@ Commit: `sheets_hr/index.md`, `sheets_overview/`, notes. The `sheets_hr/*.jpg` s
 python $T/pipeline/srt_digest.py VID > vod/VID/digest.md     # one line per minute + falls/laughs/profanity flags
 ```
 
-For dialogue-heavy edits, fix the lines by hand into `projects/<Name>/<name>_lines.txt`
-(`<stream time> <CODE>: <text>`, `[?]` for unclear words, speaker codes from `channel.json`), then
-`srt_tools.py from-lines … --review REVIEW.md` for the human to check. Whisper (`whisper_transcribe.py`, ideally
-large-v3 on a GPU) is the backup when captions are missing or poor. `speaker_id.py` can guess speakers from voice
-profiles: opt-in, see [PRIVACY.md](PRIVACY.md).
+For dialogue-heavy edits, generate draft cues from `json3` word spans (never `.srt` display times) or fix lines by
+hand into `projects/<Name>/<name>_lines.txt` (`<stream time> <CODE>: <text>`, `[?]` for unclear words, speaker codes
+from `channel.json`), then `srt_tools.py from-lines … --review REVIEW.md` for the human to check. GPU Whisper
+(`whisper_transcribe.py`, `large-v3` with Demucs-vocal Silero VAD + prompt-echo cleanup) is strictly a fallback when
+YouTube has no auto track yet. For single-track co-op streams, voice bundles + logistic regression on `json3` speech
+spans reach ~96.5% speaker accuracy (opt-in only; see [CAPTIONS_AND_SPEAKERS.md](CAPTIONS_AND_SPEAKERS.md) and
+[PRIVACY.md](PRIVACY.md)).
 
-Shooters (PUBG, BGMI): hours of looting look the same on sheets. Rank the fights by gunfire in the audio, then
-confirm each one on frames (muzzle flash, ammo dropping, kill feed):
+To find candidates across multi-hour streams, fuse vocal energy, gunfire/impacts, caption keywords, HUD motion, and
+AudioSet laughter peaks per game profile ([MOMENT_FINDING.md](MOMENT_FINDING.md)). For shooters (PUBG, BGMI) where
+hours of looting look identical on sheets, you can also rank gunfire bursts directly and confirm each hit on frame
+strips (muzzle flash, ammo dropping, kill feed):
 
 ```bash
 python $T/pipeline/find_action.py VID --ranges 630-3830 --proxy vod/VID/proxy_360p.mp4 --sheet vod/VID/action
@@ -81,8 +94,13 @@ python $T/pipeline/find_action.py VID --at 840,1090 --proxy vod/VID/proxy_360p.m
 1. **`projects/<Name>/STORY.md`** from `templates/STORY_TEMPLATE.md`: the beat-by-beat story from frames **and**
    subtitles together. Game state per beat (score/clock, round, HP, deaths, boss bar) is read from the frames,
    never guessed from audio. Setup → event → payoff. "Never use" ranges (privacy, boredom) at the top.
-2. **`CUT_LIST.md`**: rows of stream times, transitions, HUD, cold open, the Shorts. Picked from STORY.md,
-   never straight from the subtitle file. Shorts must pass the [Shorts gate](SHORTS_RULES.md).
+2. **`CUT_LIST.md` + `SHORTS.md` (+ per-window `TRANSCRIPT.md`)**: rows of stream times, why each row stays,
+   transitions, HUD/trackers, and an unresolved cold open. Picked from `STORY.md`, never straight from the subtitle
+   file. Run a word-timed window transcript across the draft rows ([CAPTIONS_AND_SPEAKERS.md §4](CAPTIONS_AND_SPEAKERS.md))
+   to verify who said every quoted line, snap `in`/`out` timestamps to word boundaries (`0.1 s`), catch mid-stream
+   self-replays or off-game family talk near break edges, and check coverage of the stream's top laughter peaks
+   ([MOMENT_FINDING.md §3](MOMENT_FINDING.md)). Put Shorts in `CUT_LIST.md` or a companion `SHORTS.md` table; every
+   Short must pass the [Shorts gate](SHORTS_RULES.md).
 3. **`REVIEW_LINKS.md`**: the story in 3–4 paragraphs + a `youtu.be/VID?t=…` link per row, so the human
    can check every row in seconds.
 4. **`edit.json` + a playable rough cut.** Write the cut list into `projects/<Name>/edit.json` (stream times,
@@ -93,13 +111,14 @@ python $T/pipeline/find_action.py VID --at 840,1090 --proxy vod/VID/proxy_360p.m
    ```
 
    The human opens `review.html` in Chrome/Edge and presses **▶ Play all**: the whole edit in its real order and
-   length, played from the 360p proxies with the full-stream audio in sync. Title cards are drawn exactly as the
-   render draws them (over the moving footage when they have a `bg_clip`), progress tags and captions appear at
-   their times, HUD states show as a text bar, `"speed"` pieces play fast and silent, rows without captions are
-   flagged **NO SUBS**, and every row (and every Short) has its own **▶ this clip** button. Nothing is downloaded or rendered, so a note like "trim 5 s here" or "swap
+   length, played from the 4K sections when already fetched or the 360p proxies as fallback, with the full-stream
+   audio in sync. Title cards are drawn exactly as the render draws them (over moving blurred footage when they have
+   a `bg_clip`), shrinking progress trackers and speaker-coloured captions appear live at their times (with `?` on
+   unconfirmed speaker guesses), HUD states show as a text bar, `"speed"` pieces play fast and silent, rows without
+   captions are flagged **NO SUBS**, and every row (and every Short) has its own **▶ this clip** button. Nothing has to be downloaded or rendered first, so a note like "trim 5 s here" or "swap
    rows 4 and 5" is an `edit.json` change and a re-run that takes seconds. Without the page, the same note costs a
    4K download and a full render.
-   Link the page at the top of `CUT_LIST.md`.
+   Link the page at the top of `CUT_LIST.md`, and watch every clip's **full length** (not just its first frame).
 5. **Cold open drafts** (when the edit has one): for runs with a count (falls, deaths, attempts), write
    `projects/<Name>/cold_open.json` (see `templates/cold_open.example.json`) and make drafts from the proxies:
 
@@ -135,8 +154,9 @@ python $T/pipeline/vod_edit.py frame projects/X/edit.json 1234   # full-res fram
 python $T/pipeline/vod_edit.py cuts    projects/X/edit.json       # first/last frame of every segment: check each in/out on the 4K
 python $T/pipeline/vod_edit.py hud     projects/X/edit.json       # scoreboard PNGs
 python $T/pipeline/vod_edit.py banners projects/X/edit.json       # Short hook banners
-python $T/pipeline/vod_edit.py map     projects/X/edit.json       # length, chapters, edit-time SRT
-python $T/pipeline/vod_edit.py main    projects/X/edit.json       # the long video, -14 LUFS
+python $T/pipeline/vod_edit.py map     projects/X/edit.json       # length, chapters, plain edit-time SRT (speaker codes stripped)
+python $T/pipeline/vod_edit.py main    projects/X/edit.json --only card_r1,r1_open  # quick test render of risky cards/trackers first
+python $T/pipeline/vod_edit.py main    projects/X/edit.json       # the full long video, -14 LUFS
 python $T/pipeline/vod_edit.py shorts  projects/X/edit.json       # 1440x2560 Shorts
 python $T/pipeline/vod_edit.py qa      projects/X/edit.json       # frame sheets + loudness: LOOK at every one
 ```
@@ -147,8 +167,8 @@ What a segment can do besides play footage (all keys in [SCRIPTS.md](https://git
 
 | Key | Use it for |
 |---|---|
-| `"card": {"eyebrow", "title", "sub", "lines", "bg" / "bg_clip", "logo", "font"}` | Act / mode / level title cards. `bg_clip` keeps the footage moving behind the card |
-| `"tag": {"items": [["GAS CANS", 2, 4]], "at", "dur"}` | Objective progress at the top centre, shown where the count changes |
+| `"card": {"eyebrow", "title", "sub", "lines", "bg" / "bg_clip", "logo", "font"}` | Act / mode / level title cards. `bg_clip` keeps footage moving blurred behind the card (never reuse the same `bg_clip` under two cards) |
+| `"tag": {"items": [["GAS CANS", 2, 4]], "at", "dur"}` | Objective / mission / boss progress tracker: pops in big on a count change, then smoothly shrinks (0.6 s) to a persistent mini tracker for the rest of the round |
 | `"speed": 8` | A fast-forward skip (silent) over looting or walking |
 | `"freeze_at": T` | Hold a frame while the last line plays (hides a menu or cinematic) |
 | `"fade_in"` / `"fade_out"` | Fade to/from black at zone changes |
@@ -174,8 +194,15 @@ Mark the project `"done": true` in `data/pipeline_projects.json` **the moment it
   → `OUT.map.json`; move subtitles with `srt_tools.py remap IN.srt OUT.srt --map OUT.map.json`, then `clean`.
 - **Transition samples** to choose a style: `transition_samples.py RENDER --a 60 --b 238`.
 - **Shorts HUD**: `shorts_hud.py` relocates the real HUD into a vertical Short, or rebuilds it.
-- **Cold opens** are worth special effort (first 10 s decide retention). Ideas that worked: a counter montage
-  ("ATTEMPT 1 → 83" over fast fails), a flip-book of the whole run, the final payoff first then "3 hours earlier".
+- **Cold opens** are worth special effort (first 10–35 s decide retention; see [MOMENT_FINDING.md §4](MOMENT_FINDING.md)).
+  Deliver the literal promise of the title/thumbnail on frame 1 with an unresolved tension beat, or use a counter
+  montage ("ATTEMPT 1 → 83" over fast fails) / flip-book of the run.
+- **Two-machine GPU worker split (keep media out of git!):** if you edit on a thin laptop and offload heavy GPU jobs
+  (ECAPA voice embeddings, AudioSet laughter events, Whisper fallback, or NVENC renders) to a second PC, coordinate
+  work through a small JSON task queue in git (`queue.json` + `LOG.md`, committing after each finished task). **Never
+  use git as a file-transfer bus (`git add -f` on `.opus` audio or frame dumps)**: a dozen stream audio files will
+  bloat `.git` past 1 GB and hit GitHub's 50/100 MB file limits. Fetch the audio directly on the GPU machine or sync
+  the external media folder with Syncthing / `rsync` / SMB, and commit only small text/JSON outputs.
 
 ## Gotchas (learned the hard way)
 

@@ -34,7 +34,11 @@ Tags matter little (official): don't spend time on them.
 ## Other metadata that does matter
 - **Game title** (Studio → Details → Game): links the video into the game's topic page. Typing the name isn't enough:
   pick the exact entry from the dropdown (e.g. "Tekken 7 2015").
-- **Video language** set correctly, or YouTube makes no auto-captions (and you lose your transcript source).
+- **Video language (test before bulk changes!):** an unset language can block subtitle upload and queue unwanted
+  auto-dubs on finished edits, **but** on raw mixed-language (code-switched) streams, setting Studio's video language
+  to the non-English language was observed (Dec 2026) to leave videos with *no* YouTube auto-caption track, whereas
+  English-set streams received an auto-detected `a.<lang>` track ([CAPTIONS_AND_SPEAKERS.md §1](CAPTIONS_AND_SPEAKERS.md)).
+  Never bulk-switch video language across existing streams without testing 1–2 videos and checking `yt-dlp --list-subs`.
 - **Subtitles:** upload your cleaned SRT (for mixed-language channels, e.g. "Hindi (Latin)" for romanized Hindi) on
   edits *and* full streams: accessibility, translation and search (official).
 - **Shorts:** Related video → the long edit (only possible once that video is public).

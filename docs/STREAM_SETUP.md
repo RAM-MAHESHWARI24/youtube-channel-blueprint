@@ -16,7 +16,37 @@ afterwards.
 | Mic levels | screams clipping at 0 dBFS | peaks around -6 dB; the edit normalizes to -14 LUFS anyway |
 
 **Privacy in the stream itself:** close WhatsApp/mail/Discord, use a scene without the desktop for breaks, never show
-the stream key, your cam tool's director link or a phone-mirroring app. Every one of these turned up in real streams
-and became a never-use range ([PRIVACY.md](PRIVACY.md)).
+the stream key, your cam tool's director link, your own YouTube watch/Studio page (creates caption self-replays and
+leaks Studio UI), or a phone-mirroring app. Every one of these turned up in real streams and became a never-use range
+([PRIVACY.md](PRIVACY.md)).
 
-**Before you go live:** set the video language in the stream settings (auto-captions depend on it) and the game title.
+**Before you go live:** set the game title, and check how your stream language affects YouTube auto-captions — on
+mixed-language (code-switched) streams, leaving the stream language on English often lets YouTube auto-detect the
+spoken ASR track (`a.<lang>`), whereas forcing the non-English language can suppress auto-caption generation
+([CAPTIONS_AND_SPEAKERS.md §1](CAPTIONS_AND_SPEAKERS.md)).
+
+---
+
+## Multi-track local audio for same-room / dual-mic streams
+
+Streaming sends YouTube **one mixed audio track**, so speaker-coloured subtitles later require machine-learning voice
+ID on mixed audio (~96.5% after `json3` word spans, [CAPTIONS_AND_SPEAKERS.md](CAPTIONS_AND_SPEAKERS.md)). Recording
+separate audio tracks locally in OBS while you stream makes speaker ID near-100% (`louder mic = speaker`) at **zero
+extra GPU/CPU encode cost**:
+
+1. **Settings → Advanced → Recording:** tick **"Automatically record when streaming"**.
+2. **Settings → Output → Output Mode: Advanced → Recording tab:**
+   - **Video Encoder:** `(Use stream encoder)` — reuses the live encode, ~2.5–3 GB/hour at 6,000 kbps.
+   - **Recording Format:** **Hybrid MP4** (OBS 30.2+) or **MKV** (crash-safe).
+   - **Audio Track:** tick **1, 2, 3, 4** (and **5** if using Discord). Keep the **Streaming** tab on **Track 1** only.
+3. **Edit → Advanced Audio Properties** (Tracks column):
+   - **Track 1:** everything (what live viewers hear).
+   - **Track 2:** Host mic only.
+   - **Track 3:** Player 2 mic only. *(If a wireless dual-mic receiver appears as one stereo device with L = Host and
+     R = Player 2, add the device twice, pan one copy hard-left and the other hard-right with Mono off or a channel-remap
+     filter, and route them to Tracks 2 and 3.)*
+   - **Track 4:** Game / desktop audio only.
+   - **Track 5:** Discord / remote voice chat only.
+4. **Wear headphones** (close-held dynamic or lav mics bleed far less than a desk condenser), and run a **30-second
+   bleed test** (Host solo → Player 2 solo → both) before your first full stream. After the stream, extract the light
+   per-mic audio tracks (`ffmpeg -map 0:a:1 …`) and delete the local video file; edits still cut 4K video from the VOD.

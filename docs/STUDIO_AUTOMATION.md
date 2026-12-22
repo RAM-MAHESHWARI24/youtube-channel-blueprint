@@ -43,6 +43,17 @@ programs your logged-in session.
   **and** the title box match that video (read through the API); backups of every original in `data/`.
 - **Drafts default to UNLISTED** in the publish dialog. Always pick Private explicitly.
 - **A/B test silently not saved** when the page also had another unsaved change. Run tests in a clean tab and re-open to verify.
-- **Set the video language on every upload.** Without it Studio guessed English for Hinglish, queued auto-dubs and blocked subtitle upload.
+- **Set the video language carefully — never bulk-switch raw streams untested.** On finished edits with an uploaded
+  SRT, setting the language stops unwanted auto-dubs and unlocks subtitle upload. On raw mixed-language streams that
+  still need YouTube auto-captions, switching Studio's language from English to the non-English language was observed
+  (Dec 2026) to prevent auto-caption generation, and Studio hides the primary language from the Translations table so
+  `download-captions` cannot distinguish "no track" from "primary-language track" without checking player
+  `captionTracks` ([CAPTIONS_AND_SPEAKERS.md §1](CAPTIONS_AND_SPEAKERS.md)).
+- **Account switches in Chrome only show after a reload:** when attaching to an existing `youtube.com` tab, check all
+  open tabs and reload once before trusting the active channel banner.
+- **Analytics screenshots need a tall viewport + card wait:** wait for the Engagement cards to finish rendering in a
+  tall viewport, otherwise the Audience Retention curve is cut off below the fold.
+- **Log every visibility / metadata mutation:** record before-and-after values in `data/` so a video never silently
+  flips from Unlisted to Private without an audit trail.
 - A running A/B test hides the title box: check for it before any title edit.
 - Selectors change; when a command breaks, find the new selector once and fix the command. Don't hand-click every time.

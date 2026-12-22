@@ -12,7 +12,10 @@ From @dayindelhi's edits: online 2-player co-op over two episodes, round cams to
 ## What to cut
 - **Co-op network screens:** "Other player paused the game", "waiting on host", "You have lost connection to other
   player", restart-from-checkpoint menus. Bridge with one caption over black: "(the game broke, we restarted)".
-- Controls menus, phone calls, the end card / black at the end of an episode.
+  **Check disconnect never-use boundaries against word-timed transcripts + frames**: one coarse never-use start cut
+  15 s too early and chopped off an entire running gag's punchline right before the disconnect happened.
+- Controls menus, costume-change pauses that serve no arc, phone calls, off-game room talk, the end card / black at
+  the end of an episode.
 
 ## Dark footage
 - Whole sections are near-black on a phone. Lift them in the render: `eq=gamma=1.25:contrast=1.05`, only on those segments.
@@ -20,9 +23,14 @@ From @dayindelhi's edits: online 2-player co-op over two episodes, round cams to
 - A washed-out cam in one episode: take thumbnail faces from another episode's frames.
 
 ## The story shape
-- Zones are acts (dip-to-black + zone card). An episode change gets a "PART 2" card.
-- **Cold open** = the biggest scare with the reaction: the enemy turns → a player covers their mouth → grabbed → black.
-  Stakes are readable in 2 s with no HUD at all.
+- **Pick one comedy/story spine to hold ~28–30 min.** A 43-minute draft that kept every zone leaked viewers in the
+  middle; trimming around one clear running gag (e.g. *they always sprint instead of hiding until the final monster
+  forces them into a desk*) dropped four aimless zones while keeping 14 of the 16 biggest laughs.
+- Zones are acts (dip-to-black + zone card). An episode change gets a "PART 2" card (or skip the card if the bridging
+  scene is dropped).
+- **Cold open** = the biggest scare with the reaction, cut **right on the fade to black** (before the post-death
+  recovery chatter starts): the enemy turns → a player covers their mouth → grabbed → black. Stakes are readable in
+  2 s with no HUD at all.
 - Irony works as a hook: a "no fall damage, right?" line followed by a death.
 - Sensitive jokes (real people, tragedies) are logged and kept per your RULES.md, but never used in titles,
   thumbnails, Shorts or cold opens.

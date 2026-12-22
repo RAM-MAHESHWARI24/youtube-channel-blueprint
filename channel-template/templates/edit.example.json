@@ -48,8 +48,8 @@
     ],
     "cues": [
       [2391.0, 2395.5, "120th minute. 2-1 up. What could go wrong?"],
-      [1136.5, 1141.5, "Kya hua, message delete kar rahe ho?"],
-      [1142.0, 1148.5, "Arey koi nahi dekhega — cancel, cancel!"],
+      [1136.5, 1141.5, "Kya hua, message delete kar rahe ho?", "H"],
+      [1142.0, 1148.5, "Arey koi nahi dekhega — cancel, cancel!", "S?"],
       [1300.5, 1305.0, "[1-0 ARGENTINA!] Rebound finish"],
       [1338.5, 1343.0, "[2-0!] Two quick goals"],
       [1423.0, 1428.0, "Bicycle kick attempt... way off target"],

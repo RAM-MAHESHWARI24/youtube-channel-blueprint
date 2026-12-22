@@ -1,4 +1,5 @@
-# Media never goes in git (it lives in channel.json paths.media, outside this repo)
+# Media never goes in git (it lives in channel.json paths.media, outside this repo).
+# NEVER bypass these rules with `git add -f` (e.g. to pass audio or frame dumps between two machines).
 *.mp4
 *.mkv
 *.webm
@@ -7,14 +8,22 @@
 *.opus
 *.m4a
 *.part
+*.npz
+*.npy
 vod/*/sheets/
-vod/*/sheets_hr/*.jpg
+vod/*/sheets_hr*/*.jpg
+vod/*/moments/*.jpg
+vod/*/action/*.jpg
 vod/*/scan_*/
 vod/*/out/
 vod/*/work/
 Thumbnails/rendered_png/
+Thumbnails/People/candidates/
+Thumbnails/*/src/
+Thumbnails/*/assets/screenshots/*__*
 # Biometric / private data: keep local only
 data/voices/
+data/asr_bench/*.npy
 data/analytics/
 data/playlist_ops/.helper.json
 # secrets

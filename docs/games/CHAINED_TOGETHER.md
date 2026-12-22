@@ -19,7 +19,9 @@ From @dayindelhi's edits: online 2-player co-op, round cams top-left and top-rig
 - Remove never-use ranges and network drops before counting; spot-check one stream against sheets.
 
 ## Counters (they *are* the story)
-- A small **`RESETS n`** counter in a corner for the whole video (ticks at every verified fall) keeps people watching.
+- A small **`RESETS n`** counter in a corner for the whole video keeps people watching. Count **every respawn**:
+  fade-to-black falls (`blacks_center.txt`) **and** manual pause-menu "Nearest safe location" restarts, so skipped
+  footage jumps the number cleanly without separating the two.
 - A big **`ATTEMPT n / 83`** counter on the final section, turning gold on the summit.
 - **A counter must agree with the title.** A cold open that counted past the title's number ("how can the counter go
   beyond 83?") confused the reviewer. The cold open counts only what the title promises; whole-video totals live in
@@ -28,13 +30,21 @@ From @dayindelhi's edits: online 2-player co-op, round cams top-left and top-rig
 ## What to cut
 - **Cut each fall clip before the pause menu fades in** (template-match the menu, centre region only). Menus over
   falls look like editing mistakes.
+- **Stream self-replays:** players sometimes open their own live YouTube broadcast on screen mid-run to check audio or
+  chat. In captions, that repeats an earlier block of dialogue at a fixed offset — run replay detection on word-timed
+  captions ([../CAPTIONS_AND_SPEAKERS.md §4](../CAPTIONS_AND_SPEAKERS.md)) and widen **Never use** over the whole player/Studio check.
 - Setup, the desktop, OBS / browser-source windows (they can show the director password of your cam tool), "WE WILL
-  BE BACK" breaks, AFK chatter, family conversations in the background.
+  BE BACK" breaks, AFK chatter, and off-game family conversations (which often start 30–60 s *before* a break screen).
+- **Content ID singing:** quiet waiting platforms tempt players to sing film/pop songs. Keep any sung line ≤ 5 s or
+  trim/mute it, and exclude background music leaks completely.
 - Long grinds: 8× time-skips with "> 40 MINUTES LATER", the counter still ticking.
 
 ## The story shape
-- **Flow over brevity.** The first run's highlight edit felt "short and choppy, not the same video flow". The second
-  run's edit keeps the talk between falls, starts scenes before the setup line, and runs 30–45 min.
+- **Flow over brevity — guided by laughter peaks.** The first run's highlight edit felt "short and choppy, not the same
+  video flow". The second run's edit keeps the talk between falls, starts scenes before the setup line, and runs
+  ~30–35 min. Before locking a multi-part cut list, check it against each stream's top-10 laughter peaks
+  ([../MOMENT_FINDING.md §3](../MOMENT_FINDING.md)) so an uncaptioned later part doesn't lose its funniest beats, and
+  keep ±5 s around laugh peaks when trimming length.
 - Acts = zones, each with a dip-to-black + zone title card (HELL · THE VAULT · … · THE SUMMIT).
 - Hard cuts inside a zone, crossfades for skips, the final attempt **uncut**, the summit held, then fade out.
 - **Cold open:** narrator taunt → fails back to back with the counter → freeze mid-air before the last jump →
