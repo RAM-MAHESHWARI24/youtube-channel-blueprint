@@ -17,6 +17,9 @@ So: **the cold open + packaging are the whole game** — fix the first 40 s befo
   **2–4 long uploads/week** in one study (correlation). Shorts: **2–5/week** is the usual advice.
 - A new video gets most Browse impressions in its first 48 h, so give each long video its 48 h before the next.
 - Schedule Shorts 1–2 days after their long video, with Related video set to it.
+- **One Short per slot.** Two Shorts published at the same time compete for the same Shorts-feed test: a strong Short
+  launched in another Short's slot got ~1/6 of its neighbour's views (our channel, Dec 2026). Check the real schedule in
+  Studio (`studio_ops info`), not your metadata files, and move clashes with `studio_ops reschedule`.
 - Publish ~1–2 h before your audience's peak (Studio → Audience → "When your viewers are on YouTube").
 - Change one thing at a time; compare 4-week medians.
 
@@ -39,7 +42,16 @@ Full rules: [SEO.md](SEO.md) (titles, descriptions, metadata, channel cleanup) a
   ≥ 50–70% still watching at 0:30.
 - Promise early what the end delivers (a counter, a mission tracker, the summit, the final round).
 
-## 5. Per-release checklist
+## 5. Who your channel is trained on
+YouTube recommends your new videos to the people who watched your old ones. If most of your views came from a different
+kind of video (for example clips cut from other creators' shows), your gaming uploads are shown to that audience and get
+low CTR and ~25 s views. Signs in `channel-analytics`: >90% new viewers, returning viewers watching only Shorts, long
+videos with no "typical views" number, a top video that isn't your content. Clips of other people's shows without your own
+commentary are also **reused content** under YouTube's monetisation policy (official). Fix: make those videos Private
+(reversible, keeps history) in batches, and accept a short-term drop in total views. It's the owner's decision; don't
+automate it without asking.
+
+## 6. Per-release checklist
 0. STORY.md written (after reading the [game guide](games/README.md)); cut list and Shorts picked from it.
 1. Cold open ≤10 s; re-hook by 0:30.
 2. Subtitles reviewed by a human; burned in + SRT uploaded.
@@ -48,6 +60,9 @@ Full rules: [SEO.md](SEO.md) (titles, descriptions, metadata, channel cleanup) a
 5. Title: hook/game early, people's names kept; description: summary, chapters, full-stream link.
 6. Schedule; Shorts 1–2 days later with Related video (after the long video is public). Every Short passed the gate.
 7. 48 h and 7 days: snapshot the numbers.
+8. **Right after every live stream:** real title (the game actually played!), description with chapters and the links you
+   promised on stream, tags for *this* stream (Studio copies the previous stream's tags: remove them). A live left as
+   "<game name>" with another stream's tags is invisible to search.
 
 ## Sources
 [YouTube Help: A/B test titles & thumbnails](https://support.google.com/youtube/answer/16391400) ·

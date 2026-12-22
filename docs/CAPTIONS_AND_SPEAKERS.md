@@ -88,6 +88,11 @@ Use `json3` speech spans everywhere:
   boundaries (to `0.1 s`).
 - **Draft `edit.json` cues:** `start = first_word`, `end = min(last_word + 0.4 s, next_first_word - 0.05 s, clip_end)` —
   cues never overlap.
+- **Per-window transcript before you cut:** `yt-toolkit/pipeline/window_transcript.py` prints every cut window as
+  time / speaker / line with laughter marks, flags bad edges, and finds **replays** (a block of lines repeating an earlier
+  block: the stream was showing a YouTube replay of itself; frame-check, then never use it).
+- If YouTube heard the stream as **English** (mixed Hindi/English talk, English game commentary) there is no Hindi auto
+  track: fetch `--sub-langs en` instead; word times are just as good, the text is rougher.
 
 *(Fallback when `json3` is unavailable: YouTube `.srt` timestamps lag stream audio by ~0.75–1.6 s. Measure the
 per-stream delay by aligning Silero VAD speech onsets against caption starts before sampling voice windows.)*
